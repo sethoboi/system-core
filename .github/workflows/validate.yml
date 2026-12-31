@@ -27,6 +27,10 @@ jobs:
           python -m py_compile indicators.py
           python -m py_compile smc.py
           python -m py_compile telegram_alerts.py
+          python -m py_compile test_strategy.py
+
+      - name: Run strategy tests
+        run: python test_strategy.py
 
       - name: Validation successful
-        run: echo "All Python files passed syntax validation."
+        run: echo "All syntax and strategy tests passed."
