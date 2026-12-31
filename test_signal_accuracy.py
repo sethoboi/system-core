@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 from scanner import (
@@ -27,10 +28,8 @@ def test_bos_up():
     df["EMA50"] = 110.0
     df.loc[10, "high"] = 120.0
     df.loc[10, "Swing_High"] = True
-
     df.loc[15, "low"] = 100.0
     df.loc[15, "close"] = 102.0
-
     df.loc[20, "Structure"] = "BULLISH_BOS"
     df.loc[20, "close"] = 121.0
 
@@ -49,10 +48,8 @@ def test_bos_up_rejects_low_resistance():
     df["EMA50"] = 110.0
     df.loc[10, "high"] = 105.0
     df.loc[10, "Swing_High"] = True
-
     df.loc[15, "low"] = 100.0
     df.loc[15, "close"] = 102.0
-
     df.loc[20, "Structure"] = "BULLISH_BOS"
     df.loc[20, "close"] = 106.0
 
@@ -67,10 +64,8 @@ def test_bos_down():
     df = create_test_data(30)
 
     df["EMA50"] = 90.0
-
     df.loc[15, "high"] = 100.0
     df.loc[15, "close"] = 98.0
-
     df.loc[20, "Structure"] = "BEARISH_BOS"
 
     bullish, bearish = find_qualifying_bos_events(df)
@@ -115,13 +110,12 @@ def create_divergence_data():
     df.loc[16, "close"] = 84.0
 
     # First divergence low
-    df.loc[22, "low"] = 80.0
-    df.loc[22, "RSI14"] = 30.0
+    df.loc[25, "low"] = 80.0
+    df.loc[25, "RSI14"] = 30.0
 
-    # Second divergence low:
-    # Price lower low, RSI higher low
-    df.loc[32, "low"] = 75.0
-    df.loc[32, "RSI14"] = 35.0
+    # Second divergence low
+    df.loc[35, "low"] = 75.0
+    df.loc[35, "RSI14"] = 35.0
 
     return df
 
@@ -129,9 +123,10 @@ def create_divergence_data():
 def test_second_bos_down():
     df = create_divergence_data()
 
-    initial_bos = {"index": 2}
-
-    result = find_second_bos_down(df, initial_bos)
+    result = find_second_bos_down(
+        df,
+        {"index": 2}
+    )
 
     assert result is not None
     assert result["index"] == 16
@@ -149,15 +144,18 @@ def test_bullish_rsi_divergence():
         bearish_bos
     )
 
-    assert len(events) == 1
+    assert len(events) == 1, (
+        f"Expected one bullish divergence, got {len(events)}"
+    )
+
     assert events[0]["signal"] == "BULLISH RSI DIVERGENCE"
     assert events[0]["second_bos_index"] == 16
+    assert events[0]["index"] == 38
 
     print("PASS: Bullish RSI divergence confirmed after second BOS DOWN.")
 
 
 if __name__ == "__main__":
-
     print("\nSTARTING SIGNAL ACCURACY TESTS\n")
 
     test_bos_up()
