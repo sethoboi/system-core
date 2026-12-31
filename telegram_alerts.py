@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle
 
 
 # ==========================================
-# TELEGRAM BOT SETTINGS
+# TELEGRAM SETTINGS
 # ==========================================
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
@@ -20,7 +20,7 @@ HISTORY_FILE = "telegram_alert_history.json"
 
 
 # ==========================================
-# DUPLICATE ALERT PROTECTION
+# ALERT HISTORY
 # ==========================================
 
 def load_alert_history():
@@ -29,8 +29,11 @@ def load_alert_history():
         return {}
 
     try:
+
         with open(HISTORY_FILE, "r") as file:
-            return json.load(file)
+            history = json.load(file)
+
+        return history if isinstance(history, dict) else {}
 
     except (json.JSONDecodeError, OSError):
         return {}
@@ -39,11 +42,16 @@ def load_alert_history():
 def save_alert_history(history):
 
     with open(HISTORY_FILE, "w") as file:
-        json.dump(history, file, indent=4)
+
+        json.dump(
+            history,
+            file,
+            indent=4
+        )
 
 
 # ==========================================
-# CREATE CANDLESTICK CHART
+# CREATE CHART
 # ==========================================
 
 def create_chart(df, symbol, signal):
@@ -51,10 +59,13 @@ def create_chart(df, symbol, signal):
     data = df.tail(70).copy()
 
     data["date"] = pd.to_datetime(
-        data["timestamp"], unit="ms"
+        data["timestamp"],
+        unit="ms"
     )
 
     fig, ax = plt.subplots(figsize=(12, 6))
+
+    candle_width = 15 / (24 * 60)
 
     for _, candle in data.iterrows():
 
@@ -69,15 +80,28 @@ def create_chart(df, symbol, signal):
             linewidth=1
         )
 
-        body_low = min(candle["open"], candle["close"])
-        body_height = abs(candle["close"] - candle["open"])
+        body_low = min(
+            candle["open"],
+            candle["close"]
+        )
+
+        body_height = abs(
+            candle["close"] - candle["open"]
+        )
 
         if body_height == 0:
-            body_height = max(candle["close"] * 0.0001, 0.00000001)
+
+            body_height = max(
+                candle["close"] * 0.0001,
+                0.00000001
+            )
 
         rectangle = Rectangle(
-            (mdates.date2num(candle["date"]), body_low),
-            0.0007,
+            (
+                mdates.date2num(candle["date"]),
+                body_low
+            ),
+            candle_width,
             body_height,
             facecolor=candle_color,
             edgecolor=candle_color
@@ -86,6 +110,7 @@ def create_chart(df, symbol, signal):
         ax.add_patch(rectangle)
 
     if "EMA50" in data.columns:
+
         ax.plot(
             data["date"],
             data["EMA50"],
@@ -94,6 +119,7 @@ def create_chart(df, symbol, signal):
         )
 
     if "EMA200" in data.columns:
+
         ax.plot(
             data["date"],
             data["EMA200"],
@@ -104,6 +130,7 @@ def create_chart(df, symbol, signal):
     ax.set_title(f"{symbol} | {signal}")
     ax.set_xlabel("Time")
     ax.set_ylabel("Price")
+
     ax.legend()
     ax.grid(alpha=0.2)
 
@@ -138,20 +165,48 @@ def send_telegram_alert(
     event_id=None
 ):
 
+    if not BOT_TOKEN or not CHAT_ID:
+
+        print("Telegram credentials are missing.")
+        return False
+
     history = load_alert_history()
 
     alert_key = f"{symbol}|{signal}|{timeframe}"
 
     if event_id is None:
+
         if df is not None and "timestamp" in df.columns:
-            event_id = str(df["timestamp"].iloc[-1])
+
+            event_id = str(
+                df["timestamp"].iloc[-1]
+            )
+
         else:
+
             event_id = str(price)
 
-    # Prevent duplicate alert for the same candle and signal
-    if history.get(alert_key) == event_id:
+    event_id = str(event_id)
 
-        print(f"Duplicate alert blocked: {symbol} {signal}")
+    # Support older history format
+
+    saved_events = history.get(alert_key, [])
+
+    if isinstance(saved_events, str):
+        saved_events = [saved_events]
+
+    if not isinstance(saved_events, list):
+        saved_events = []
+
+    # Block an event already sent
+
+    if event_id in saved_events:
+
+        print(
+            f"Duplicate alert blocked: "
+            f"{symbol} {signal} {event_id}"
+        )
+
         return False
 
     message = (
@@ -160,6 +215,7 @@ def send_telegram_alert(
         f"Signal: {signal}\n"
         f"Price: {price}\n"
         f"Timeframe: {timeframe}\n\n"
+        f"Event time: {event_id}\n\n"
         f"Check the chart for analysis."
     )
 
@@ -185,7 +241,11 @@ def send_telegram_alert(
                     "caption": message
                 },
                 files={
-                    "photo": ("chart.png", chart, "image/png")
+                    "photo": (
+                        "chart.png",
+                        chart,
+                        "image/png"
+                    )
                 },
                 timeout=30
             )
@@ -212,16 +272,31 @@ def send_telegram_alert(
 
         if result.get("ok"):
 
-            history[alert_key] = event_id
+            saved_events.append(event_id)
+
+            # Keep the latest 200 event IDs per signal
+
+            history[alert_key] = saved_events[-200:]
+
             save_alert_history(history)
 
-            print(f"Telegram alert sent: {symbol} | {signal}")
+            print(
+                f"Telegram alert sent: "
+                f"{symbol} | {signal}"
+            )
+
             return True
 
         print("Telegram error:", result)
+
         return False
 
-    except (requests.RequestException, OSError, ValueError) as error:
+    except (
+        requests.RequestException,
+        OSError,
+        ValueError
+    ) as error:
 
         print("Telegram alert error:", error)
+
         return False
