@@ -32,7 +32,8 @@ MIN_CANDLES = 210
 RETRY_ATTEMPTS = 3
 SCAN_DELAY = 0.1
 
-exchange = ccxt.bybit({
+# OKX FUTURES CONNECTION
+exchange = ccxt.okx({
     "enableRateLimit": True,
     "timeout": 30000,
     "options": {
@@ -52,8 +53,8 @@ def get_symbols():
     symbols = [
         symbol for symbol, market in markets.items()
         if market.get("swap")
-        and market.get("linear")
         and market.get("quote") == "USDT"
+        and market.get("settle") == "USDT"
         and market.get("active")
     ]
 
@@ -126,8 +127,12 @@ def analyze_coin(symbol, timeframe):
 
         df = detect_bullish_divergence(df)
 
-        bullish_divergence = bool(
-            df["Bullish_Divergence"].iloc[-1]
+        divergence_value = df["Bullish_Divergence"].iloc[-1]
+
+        bullish_divergence = (
+            bool(divergence_value)
+            if pd.notna(divergence_value)
+            else False
         )
 
     else:
@@ -153,8 +158,6 @@ def analyze_coin(symbol, timeframe):
         "fvg": latest["FVG"],
         "order_block": latest["Order_Block"],
         "bullish_divergence": bullish_divergence,
-
-        # Keep candle data for Telegram chart images
         "chart_data": df.copy()
     }
 
@@ -167,7 +170,7 @@ def scan_market():
 
     symbols = get_symbols()
 
-    print(f"\nFound {len(symbols)} USDT perpetual pairs.")
+    print(f"\nFound {len(symbols)} OKX USDT perpetual pairs.")
 
     results = []
     failed = 0
@@ -330,6 +333,7 @@ if __name__ == "__main__":
 
     print("================================")
     print("       AI SMC MARKET SCANNER")
+    print("       EXCHANGE: OKX")
     print("================================")
 
     try:
