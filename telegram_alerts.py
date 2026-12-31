@@ -29,25 +29,59 @@ def load_alert_history():
         return {}
 
     try:
-
-        with open(HISTORY_FILE, "r") as file:
+        with open(HISTORY_FILE, "r", encoding="utf-8") as file:
             history = json.load(file)
 
         return history if isinstance(history, dict) else {}
 
     except (json.JSONDecodeError, OSError):
+        print("Warning: Could not read alert history.")
         return {}
 
 
 def save_alert_history(history):
 
-    with open(HISTORY_FILE, "w") as file:
+    temporary_file = HISTORY_FILE + ".tmp"
 
-        json.dump(
-            history,
-            file,
-            indent=4
-        )
+    with open(temporary_file, "w", encoding="utf-8") as file:
+        json.dump(history, file, indent=4)
+
+    os.replace(temporary_file, HISTORY_FILE)
+
+
+def event_already_sent(history, alert_key, event_id):
+
+    saved_events = history.get(alert_key, [])
+
+    # Support the older history format.
+    if isinstance(saved_events, str):
+        saved_events = [saved_events]
+
+    if not isinstance(saved_events, list):
+        saved_events = []
+
+    return str(event_id) in [str(item) for item in saved_events]
+
+
+def record_sent_event(history, alert_key, event_id):
+
+    saved_events = history.get(alert_key, [])
+
+    if isinstance(saved_events, str):
+        saved_events = [saved_events]
+
+    if not isinstance(saved_events, list):
+        saved_events = []
+
+    event_id = str(event_id)
+
+    if event_id not in [str(item) for item in saved_events]:
+        saved_events.append(event_id)
+
+    # Keep the latest 500 event IDs per signal.
+    history[alert_key] = saved_events[-500:]
+
+    save_alert_history(history)
 
 
 # ==========================================
@@ -70,7 +104,6 @@ def create_chart(df, symbol, signal):
     for _, candle in data.iterrows():
 
         bullish = candle["close"] >= candle["open"]
-
         candle_color = "green" if bullish else "red"
 
         ax.plot(
@@ -80,17 +113,10 @@ def create_chart(df, symbol, signal):
             linewidth=1
         )
 
-        body_low = min(
-            candle["open"],
-            candle["close"]
-        )
-
-        body_height = abs(
-            candle["close"] - candle["open"]
-        )
+        body_low = min(candle["open"], candle["close"])
+        body_height = abs(candle["close"] - candle["open"])
 
         if body_height == 0:
-
             body_height = max(
                 candle["close"] * 0.0001,
                 0.00000001
@@ -110,7 +136,6 @@ def create_chart(df, symbol, signal):
         ax.add_patch(rectangle)
 
     if "EMA50" in data.columns:
-
         ax.plot(
             data["date"],
             data["EMA50"],
@@ -119,7 +144,6 @@ def create_chart(df, symbol, signal):
         )
 
     if "EMA200" in data.columns:
-
         ax.plot(
             data["date"],
             data["EMA200"],
@@ -130,7 +154,6 @@ def create_chart(df, symbol, signal):
     ax.set_title(f"{symbol} | {signal}")
     ax.set_xlabel("Time")
     ax.set_ylabel("Price")
-
     ax.legend()
     ax.grid(alpha=0.2)
 
@@ -146,7 +169,6 @@ def create_chart(df, symbol, signal):
     )
 
     plt.close(fig)
-
     image_buffer.seek(0)
 
     return image_buffer
@@ -166,7 +188,6 @@ def send_telegram_alert(
 ):
 
     if not BOT_TOKEN or not CHAT_ID:
-
         print("Telegram credentials are missing.")
         return False
 
@@ -177,34 +198,18 @@ def send_telegram_alert(
     if event_id is None:
 
         if df is not None and "timestamp" in df.columns:
-
-            event_id = str(
-                df["timestamp"].iloc[-1]
-            )
-
+            event_id = str(int(df["timestamp"].iloc[-1]))
         else:
-
             event_id = str(price)
 
     event_id = str(event_id)
 
-    # Support older history format
-
-    saved_events = history.get(alert_key, [])
-
-    if isinstance(saved_events, str):
-        saved_events = [saved_events]
-
-    if not isinstance(saved_events, list):
-        saved_events = []
-
-    # Block an event already sent
-
-    if event_id in saved_events:
+    # Stop an event already recorded as sent.
+    if event_already_sent(history, alert_key, event_id):
 
         print(
             f"Duplicate alert blocked: "
-            f"{symbol} {signal} {event_id}"
+            f"{symbol} | {signal} | {event_id}"
         )
 
         return False
@@ -223,11 +228,7 @@ def send_telegram_alert(
 
         if df is not None:
 
-            chart = create_chart(
-                df,
-                symbol,
-                signal
-            )
+            chart = create_chart(df, symbol, signal)
 
             url = (
                 f"https://api.telegram.org/"
@@ -272,23 +273,17 @@ def send_telegram_alert(
 
         if result.get("ok"):
 
-            saved_events.append(event_id)
-
-            # Keep the latest 200 event IDs per signal
-
-            history[alert_key] = saved_events[-200:]
-
-            save_alert_history(history)
+            # Save only after Telegram confirms success.
+            record_sent_event(history, alert_key, event_id)
 
             print(
                 f"Telegram alert sent: "
-                f"{symbol} | {signal}"
+                f"{symbol} | {signal} | {event_id}"
             )
 
             return True
 
         print("Telegram error:", result)
-
         return False
 
     except (
@@ -298,5 +293,4 @@ def send_telegram_alert(
     ) as error:
 
         print("Telegram alert error:", error)
-
         return False
