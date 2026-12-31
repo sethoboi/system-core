@@ -21,3 +21,5 @@ jobs:
 
       - name: Test Binance Futures
         run: python binance_test.py
+
+        
