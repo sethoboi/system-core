@@ -1,7 +1,4 @@
 ccxt
 pandas
-numpy
-matplotlib
 requests
-streamlit
-plotly
+matplotlib
