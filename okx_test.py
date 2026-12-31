@@ -5,18 +5,21 @@ exchange = ccxt.okx({
 })
 
 try:
-    print("Connecting to OKX...")
+    print("Loading OKX markets...")
 
-    exchange.load_markets()
+    markets = exchange.load_markets()
 
-    candles = exchange.fetch_ohlcv(
-        "BTC/USDT:USDT",
-        timeframe="15m",
-        limit=5
-    )
+    symbols = [
+        symbol for symbol, market in markets.items()
+        if market.get("swap")
+        and market.get("quote") == "USDT"
+        and market.get("settle") == "USDT"
+        and market.get("active")
+    ]
 
-    print("SUCCESS: OKX is accessible from GitHub!")
-    print("Candles received:", len(candles))
+    print("SUCCESS: OKX connected!")
+    print("USDT perpetual pairs:", len(symbols))
+    print("First 20 pairs:", symbols[:20])
 
 except Exception as e:
-    print("OKX TEST FAILED:", str(e))
+    print("TEST FAILED:", str(e))
