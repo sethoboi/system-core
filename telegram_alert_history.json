@@ -1,6 +1,7 @@
 {
     "ABBV/USDT:USDT|BOS DOWN|15M": [
-        "1798749000000"
+        "1798749000000",
+        "1798755300000"
     ],
     "ADI/USDT:USDT|BOS DOWN|15M": [
         "1798749000000"
@@ -16,5 +17,32 @@
     ],
     "XOM/USDT:USDT|BOS UP|15M": [
         "1798749000000"
+    ],
+    "LIGHT/USDT:USDT|BOS UP|15M": [
+        "1798755300000"
+    ],
+    "MAGIC/USDT:USDT|BOS UP|15M": [
+        "1798754400000"
+    ],
+    "UNITREE/USDT:USDT|BOS UP|15M": [
+        "1798754400000"
+    ],
+    "STRC/USDT:USDT|BOS UP|30M": [
+        "1798754400000"
+    ],
+    "WET/USDT:USDT|BOS UP|30M": [
+        "1798754400000"
+    ],
+    "BSP/USDT:USDT|BOS UP|1H": [
+        "1798747200000"
+    ],
+    "CEG/USDT:USDT|BULLISH RSI DIVERGENCE|1H": [
+        "1798750800000"
+    ],
+    "GOOGL/USDT:USDT|BULLISH RSI DIVERGENCE|1H": [
+        "1798747200000"
+    ],
+    "SHELL/USDT:USDT|BULLISH RSI DIVERGENCE|1H": [
+        "1798750800000"
     ]
 }
