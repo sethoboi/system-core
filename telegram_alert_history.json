@@ -10,7 +10,8 @@
         "1798749900000"
     ],
     "EQT/USDT:USDT|BOS DOWN|15M": [
-        "1798749900000"
+        "1798749900000",
+        "1798771500000"
     ],
     "MARA/USDT:USDT|BULLISH RSI DIVERGENCE|15M": [
         "1798749000000"
@@ -137,5 +138,32 @@
     ],
     "RENDER/USDT:USDT|BOS DOWN|30M": [
         "1798767000000"
+    ],
+    "BLEND/USDT:USDT|BOS DOWN|15M": [
+        "1798772400000"
+    ],
+    "KGEN/USDT:USDT|BOS UP|15M": [
+        "1798771500000"
+    ],
+    "KO/USDT:USDT|BULLISH RSI DIVERGENCE|15M": [
+        "1798771500000"
+    ],
+    "LI/USDT:USDT|BOS UP|15M": [
+        "1798772400000"
+    ],
+    "SPACE/USDT:USDT|BOS UP|15M": [
+        "1798772400000"
+    ],
+    "WET/USDT:USDT|BOS UP|15M": [
+        "1798771500000"
+    ],
+    "XIAOMI/USDT:USDT|BOS UP|15M": [
+        "1798772400000"
+    ],
+    "QTUM/USDT:USDT|BOS UP|30M": [
+        "1798770600000"
+    ],
+    "AGLD/USDT:USDT|BOS UP|1H": [
+        "1798768800000"
     ]
 }
