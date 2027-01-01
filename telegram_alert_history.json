@@ -221,5 +221,32 @@
     ],
     "STRN/USDT:USDT|BOS DOWN|1H": [
         "1798776000000"
+    ],
+    "KWEB/USDT:USDT|BOS UP|15M": [
+        "1798787700000"
+    ],
+    "MEME/USDT:USDT|BULLISH RSI DIVERGENCE|15M": [
+        "1798786800000"
+    ],
+    "API3/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "AXS/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "IMX/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "PENDLE/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "RSR/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "SUSHI/USDT:USDT|BOS UP|30M": [
+        "1798785000000"
+    ],
+    "WIF/USDT:USDT|BOS UP|1H": [
+        "1798783200000"
     ]
 }
