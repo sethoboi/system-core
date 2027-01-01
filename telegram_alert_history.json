@@ -113,7 +113,8 @@
         "1798769700000"
     ],
     "KSTR/USDT:USDT|BOS UP|15M": [
-        "1798769700000"
+        "1798769700000",
+        "1798776000000"
     ],
     "MASK/USDT:USDT|BOS UP|15M": [
         "1798768800000"
@@ -146,7 +147,8 @@
         "1798771500000"
     ],
     "KO/USDT:USDT|BULLISH RSI DIVERGENCE|15M": [
-        "1798771500000"
+        "1798771500000",
+        "1798776000000"
     ],
     "LI/USDT:USDT|BOS UP|15M": [
         "1798772400000"
@@ -165,5 +167,23 @@
     ],
     "AGLD/USDT:USDT|BOS UP|1H": [
         "1798768800000"
+    ],
+    "KIOXIA/USDT:USDT|BOS UP|15M": [
+        "1798775100000"
+    ],
+    "ME/USDT:USDT|BOS UP|15M": [
+        "1798776000000"
+    ],
+    "PIPPIN/USDT:USDT|BOS UP|15M": [
+        "1798775100000"
+    ],
+    "TENCENT/USDT:USDT|BOS UP|15M": [
+        "1798776000000"
+    ],
+    "LI/USDT:USDT|BOS UP|30M": [
+        "1798772400000"
+    ],
+    "LI/USDT:USDT|BOS UP|1H": [
+        "1798772400000"
     ]
 }
