@@ -35,11 +35,42 @@ def test_bullish_cross():
 
 def test_bearish_cross():
     df = create_data()
-    df.loc[210:, "EMA50"] = 95.0
     df.loc[:209, "EMA50"] = 101.0
+    df.loc[210:, "EMA50"] = 95.0
 
     assert latest_cross(df, "BEARISH") == 210
     print("PASS: Latest bearish EMA crossover detected.")
+
+
+def test_old_golden_cross():
+    df = create_data()
+
+    # EMA50 is already above EMA200 throughout the available history.
+    df["EMA50"] = 105.0
+
+    assert latest_cross(df, "BULLISH") == 0
+    print("PASS: Older golden-cross alignment is accepted.")
+
+
+def test_old_death_cross():
+    df = create_data()
+
+    # EMA50 is already below EMA200 throughout the available history.
+    df["EMA50"] = 95.0
+
+    assert latest_cross(df, "BEARISH") == 0
+    print("PASS: Older death-cross alignment is accepted.")
+
+
+def test_wrong_alignment_rejected():
+    df = create_data()
+
+    df["EMA50"] = 95.0
+
+    assert latest_cross(df, "BULLISH") is None
+    assert latest_cross(df, "BEARISH") == 0
+
+    print("PASS: Wrong EMA alignment is rejected.")
 
 
 def test_bos_up():
@@ -131,7 +162,6 @@ def test_timeframe_rules():
 def test_divergence_requires_bearish_cross():
     df = create_data()
 
-    # No bearish EMA crossover exists.
     events = find_bullish_divergence_events(df)
 
     assert events == []
@@ -145,6 +175,9 @@ if __name__ == "__main__":
 
     test_bullish_cross()
     test_bearish_cross()
+    test_old_golden_cross()
+    test_old_death_cross()
+    test_wrong_alignment_rejected()
     test_bos_up()
     test_bos_down()
     test_special_bos_up()
