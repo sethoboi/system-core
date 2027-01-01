@@ -12,12 +12,7 @@ from scanner import (
 )
 
 
-# =====================================
-# TEST DATA
-# =====================================
-
-def create_data(size=260):
-
+def create_data(size=280):
     return pd.DataFrame({
         "timestamp": range(size),
         "open": [105.0] * size,
@@ -32,36 +27,27 @@ def create_data(size=260):
 
 
 def create_valid_divergence_data():
-
     df = create_data(280)
 
-    # Bearish EMA alignment.
     df["EMA50"] = 101.0
     df["EMA200"] = 110.0
 
-    # Initial support.
     df.loc[220, "low"] = 100.0
-
-    # First small BOS DOWN: 1% below support.
     df.loc[230, "low"] = 99.0
     df.loc[230, "RSI14"] = 30.0
 
-    # Price stays below EMA50 before the pullback.
     for i in range(236, 240):
         df.loc[i, "open"] = 100.2
         df.loc[i, "high"] = 100.5
         df.loc[i, "low"] = 99.8
         df.loc[i, "close"] = 100.0
 
-    # Pullback touches EMA50.
     df.loc[240, "high"] = 102.0
     df.loc[240, "low"] = 100.0
     df.loc[240, "close"] = 101.5
 
-    # Support after the pullback.
     df.loc[250, "low"] = 99.5
 
-    # Second lower low with higher RSI.
     df.loc[265, "low"] = 98.0
     df.loc[265, "close"] = 99.0
     df.loc[265, "RSI14"] = 40.0
@@ -70,13 +56,11 @@ def create_valid_divergence_data():
 
 
 # =====================================
-# EMA CROSS TESTS
+# EMA CROSSOVER TESTS
 # =====================================
 
 def test_bullish_cross():
-
     df = create_data()
-
     df.loc[210:, "EMA50"] = 105.0
 
     assert latest_cross(df, "BULLISH") == 210
@@ -85,9 +69,7 @@ def test_bullish_cross():
 
 
 def test_bearish_cross():
-
     df = create_data()
-
     df.loc[:209, "EMA50"] = 101.0
     df.loc[210:, "EMA50"] = 95.0
 
@@ -97,7 +79,6 @@ def test_bearish_cross():
 
 
 def test_old_golden_cross():
-
     df = create_data()
     df["EMA50"] = 105.0
 
@@ -107,7 +88,6 @@ def test_old_golden_cross():
 
 
 def test_old_death_cross():
-
     df = create_data()
     df["EMA50"] = 95.0
 
@@ -117,7 +97,6 @@ def test_old_death_cross():
 
 
 def test_wrong_alignment_rejected():
-
     df = create_data()
     df["EMA50"] = 95.0
 
@@ -128,15 +107,13 @@ def test_wrong_alignment_rejected():
 
 
 # =====================================
-# BOS UP TEST
+# BOS UP TESTS
 # =====================================
 
 def test_bos_up():
-
     df = create_data()
 
     df.loc[210:, "EMA50"] = 105.0
-
     df.loc[220, "high"] = 112.0
     df.loc[230, "low"] = 100.0
     df.loc[240, "close"] = 113.0
@@ -150,12 +127,38 @@ def test_bos_up():
     print("PASS: BOS UP requires retest and resistance breakout.")
 
 
+def test_bos_up_rejects_excessive_ema200_drop():
+    df = create_data()
+
+    df.loc[210:, "EMA50"] = 105.0
+
+    # Resistance formed after golden cross.
+    df.loc[220, "high"] = 112.0
+
+    # Valid EMA200 retest.
+    df.loc[230, "low"] = 100.0
+
+    # Price falls more than 0.5% below EMA200.
+    df.loc[235, "low"] = 98.9
+
+    # Resistance breaks without another valid retest.
+    df.loc[240, "close"] = 113.0
+
+    events = find_bos_up_events(df)
+
+    assert events == []
+
+    print(
+        "PASS: BOS UP rejects breakout after "
+        "an excessive EMA200 drop."
+    )
+
+
 # =====================================
 # BOS DOWN TEST
 # =====================================
 
 def test_bos_down():
-
     df = create_data()
 
     df.loc[:209, "EMA50"] = 101.0
@@ -179,7 +182,6 @@ def test_bos_down():
 # =====================================
 
 def test_special_bos_up():
-
     df = create_data()
 
     resistance = 110.0
@@ -203,7 +205,7 @@ def test_special_bos_up():
 
 
 # =====================================
-# MARKET ACTIVITY TEST
+# ACTIVITY TEST
 # =====================================
 
 def test_activity_levels():
@@ -245,7 +247,6 @@ def test_timeframe_rules():
 # =====================================
 
 def test_divergence_requires_bearish_cross():
-
     df = create_data()
 
     events = find_bullish_divergence_events(df)
@@ -256,7 +257,6 @@ def test_divergence_requires_bearish_cross():
 
 
 def test_valid_bullish_divergence():
-
     df = create_valid_divergence_data()
 
     events = find_bullish_divergence_events(df)
@@ -270,18 +270,14 @@ def test_valid_bullish_divergence():
     assert event["second_low"] == 98.0
     assert event["first_rsi"] == 30.0
     assert event["second_rsi"] == 40.0
-
-    # The signal must wait for swing confirmation.
     assert event["index"] == 270
 
     print("PASS: Complete bullish RSI divergence sequence detected.")
 
 
 def test_divergence_rejects_excessive_first_break():
-
     df = create_valid_divergence_data()
 
-    # Make the first break exceed 1.5%.
     df.loc[230, "low"] = 98.0
 
     events = find_bullish_divergence_events(df)
@@ -292,10 +288,8 @@ def test_divergence_rejects_excessive_first_break():
 
 
 def test_divergence_rejects_lower_rsi_low():
-
     df = create_valid_divergence_data()
 
-    # Second RSI must be higher than the first RSI.
     df.loc[265, "RSI14"] = 25.0
 
     events = find_bullish_divergence_events(df)
@@ -320,6 +314,7 @@ if __name__ == "__main__":
     test_wrong_alignment_rejected()
 
     test_bos_up()
+    test_bos_up_rejects_excessive_ema200_drop()
     test_bos_down()
     test_special_bos_up()
 
