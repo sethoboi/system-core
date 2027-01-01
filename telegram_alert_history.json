@@ -50,7 +50,8 @@
         "1798757100000"
     ],
     "NAVER/USDT:USDT|BOS DOWN|15M": [
-        "1798756200000"
+        "1798756200000",
+        "1798765200000"
     ],
     "NVDL/USDT:USDT|BULLISH RSI DIVERGENCE|1H": [
         "1798754400000"
@@ -59,7 +60,8 @@
         "1798750800000"
     ],
     "LGELECTRONICS/USDT:USDT|BOS DOWN|15M": [
-        "1798759800000"
+        "1798759800000",
+        "1798765200000"
     ],
     "KO/USDT:USDT|BOS DOWN|30M": [
         "1798758000000"
@@ -78,5 +80,26 @@
     ],
     "LGELECTRONICS/USDT:USDT|BOS DOWN|30M": [
         "1798759800000"
+    ],
+    "CVNA/USDT:USDT|BOS DOWN|15M": [
+        "1798766100000"
+    ],
+    "DYDX/USDT:USDT|BOS UP|15M": [
+        "1798765200000"
+    ],
+    "HYUNDAI/USDT:USDT|BOS DOWN|15M": [
+        "1798766100000"
+    ],
+    "SOFI/USDT:USDT|BOS DOWN|15M": [
+        "1798765200000"
+    ],
+    "UMA/USDT:USDT|BOS UP|15M": [
+        "1798765200000"
+    ],
+    "VIRTUAL/USDT:USDT|BOS DOWN|30M": [
+        "1798765200000"
+    ],
+    "H100/USDT:USDT|BOS DOWN|1H": [
+        "1798761600000"
     ]
 }
