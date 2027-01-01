@@ -185,5 +185,20 @@
     ],
     "LI/USDT:USDT|BOS UP|1H": [
         "1798772400000"
+    ],
+    "AAVE/USDT:USDT|BOS DOWN|15M": [
+        "1798778700000"
+    ],
+    "PENGU/USDT:USDT|BOS UP|15M": [
+        "1798778700000"
+    ],
+    "EWZ/USDT:USDT|BOS DOWN|30M": [
+        "1798776000000"
+    ],
+    "KO/USDT:USDT|BULLISH RSI DIVERGENCE|30M": [
+        "1798777800000"
+    ],
+    "SPK/USDT:USDT|BOS DOWN|30M": [
+        "1798777800000"
     ]
 }
