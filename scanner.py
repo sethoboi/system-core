@@ -1,438 +1,77 @@
-
+import os
+import time
+import traceback
 import ccxt
 import pandas as pd
-import time
 
 from indicators import calculate_indicators
 from smc import detect_market_structure
 from telegram_alerts import send_telegram_alert
 
 
-# ==========================================
-# SETTINGS
-# ==========================================
+# =========================
+# CONFIGURATION
+# =========================
 
-TIMEFRAMES = ["15m", "30m", "1h"]
+TIMEFRAMES = {
+    "BOS UP": ["15m", "30m", "1h", "2h"],
+    "SPECIAL BOS UP": ["15m", "30m", "1h", "2h"],
+    "BOS DOWN": ["15m", "30m", "1h"],
+    "BULLISH RSI DIVERGENCE": ["15m", "30m", "1h"],
+}
 
-CANDLE_LIMIT = 250
-MIN_CANDLES = 210
-
-LOOKBACK_CANDLES = 96
+CANDLE_LIMIT = 500
 SWING_LENGTH = 5
-PIVOT_STRENGTH = 3
 
-MAX_RETEST_CANDLES = 24
-MAX_SPECIAL_CROSS_CANDLES = 24
+EMA200_RETEST_TOLERANCE = 0.005
+DIVERGENCE_FIRST_BREAK_LIMIT = 0.015
 
-NEW_EVENT_CANDLES = 2
-EMA200_TOUCH_TOLERANCE = 0.005
+HIGH_VOLUME = 10_000_000
+MODERATE_VOLUME = 1_000_000
 
-RETRY_ATTEMPTS = 3
-
-# No additional delay. CCXT still rate-limits requests.
-SCAN_DELAY = 0
+SCAN_DELAY = 0.05
 
 
-# ==========================================
-# OKX CONNECTION
-# ==========================================
+# =========================
+# EXCHANGE
+# =========================
 
 exchange = ccxt.okx({
     "enableRateLimit": True,
-    "timeout": 30000,
     "options": {
         "defaultType": "swap"
     }
 })
 
 
-# ==========================================
-# GET USDT PERPETUAL COINS
-# ==========================================
+# =========================
+# MARKET ACTIVITY
+# =========================
 
-def get_symbols():
+def get_activity(quote_volume):
 
-    markets = exchange.load_markets()
+    if quote_volume >= HIGH_VOLUME:
+        return "HIGH"
 
-    return sorted([
-        symbol
-        for symbol, market in markets.items()
-        if market.get("swap")
-        and market.get("quote") == "USDT"
-        and market.get("settle") == "USDT"
-        and market.get("active")
-    ])
+    if quote_volume >= MODERATE_VOLUME:
+        return "MODERATE"
 
+    return "LOW"
 
-# ==========================================
-# FETCH CANDLES
-# ==========================================
 
-def fetch_candles(symbol, timeframe):
+# =========================
+# CANDLE DATA
+# =========================
 
-    for attempt in range(RETRY_ATTEMPTS):
+def prepare_data(symbol, timeframe):
 
-        try:
-            return exchange.fetch_ohlcv(
-                symbol,
-                timeframe=timeframe,
-                limit=CANDLE_LIMIT
-            )
-
-        except (
-            ccxt.NetworkError,
-            ccxt.ExchangeNotAvailable,
-            ccxt.RequestTimeout,
-            ccxt.RateLimitExceeded
-        ) as error:
-
-            print(
-                f"Retry {attempt + 1}/{RETRY_ATTEMPTS} "
-                f"{symbol} {timeframe}: {error}"
-            )
-
-            if attempt < RETRY_ATTEMPTS - 1:
-                time.sleep(2 * (attempt + 1))
-            else:
-                raise
-
-
-# ==========================================
-# EMA200 RETEST DETECTION
-# ==========================================
-
-def find_ema200_retest(df, bos_index, direction):
-
-    start = max(0, bos_index - MAX_RETEST_CANDLES)
-
-    previous = df.iloc[start:bos_index]
-
-    if previous.empty:
-        return None
-
-    if direction == "BULLISH":
-
-        conditions = (
-            (previous["EMA50"] > previous["EMA200"])
-            & (
-                previous["low"]
-                <= previous["EMA200"]
-                * (1 + EMA200_TOUCH_TOLERANCE)
-            )
-            & (previous["close"] >= previous["EMA200"])
-        )
-
-    else:
-
-        conditions = (
-            (previous["EMA50"] < previous["EMA200"])
-            & (
-                previous["high"]
-                >= previous["EMA200"]
-                * (1 - EMA200_TOUCH_TOLERANCE)
-            )
-            & (previous["close"] <= previous["EMA200"])
-        )
-
-    matches = previous[conditions]
-
-    if matches.empty:
-        return None
-
-    return int(matches.index[-1])
-
-
-# ==========================================
-# GET RESISTANCE BROKEN BY BOS UP
-# ==========================================
-
-def get_broken_resistance(df, bos_index):
-
-    latest_confirmed_swing = bos_index - SWING_LENGTH
-
-    if latest_confirmed_swing < 0:
-        return None
-
-    previous = df.iloc[:latest_confirmed_swing + 1]
-
-    swing_highs = previous[
-        previous["Swing_High"]
-    ]
-
-    if swing_highs.empty:
-        return None
-
-    return float(swing_highs["high"].iloc[-1])
-
-
-# ==========================================
-# FIND QUALIFYING BOS EVENTS
-# ==========================================
-
-def find_qualifying_bos_events(df):
-
-    bullish_bos = []
-    bearish_bos = []
-
-    start = max(0, len(df) - LOOKBACK_CANDLES)
-
-    for i in range(start, len(df)):
-
-        structure = df["Structure"].iloc[i]
-
-        ema50 = df["EMA50"].iloc[i]
-        ema200 = df["EMA200"].iloc[i]
-
-        # BOS UP
-
-        if (
-            structure == "BULLISH_BOS"
-            and ema50 > ema200
-        ):
-
-            retest_index = find_ema200_retest(
-                df, i, "BULLISH"
-            )
-
-            if retest_index is None:
-                continue
-
-            resistance = get_broken_resistance(df, i)
-
-            if resistance is None:
-                continue
-
-            if resistance <= ema50:
-                continue
-
-            if df["close"].iloc[i] <= resistance:
-                continue
-
-            bullish_bos.append({
-                "index": i,
-                "retest_index": retest_index,
-                "signal": "BOS UP",
-                "resistance": resistance
-            })
-
-        # BOS DOWN
-
-        elif (
-            structure == "BEARISH_BOS"
-            and ema50 < ema200
-        ):
-
-            retest_index = find_ema200_retest(
-                df, i, "BEARISH"
-            )
-
-            if retest_index is None:
-                continue
-
-            bearish_bos.append({
-                "index": i,
-                "retest_index": retest_index,
-                "signal": "BOS DOWN"
-            })
-
-    return bullish_bos, bearish_bos
-
-
-# ==========================================
-# SPECIAL BOS UP
-# EMA200 CROSSES ABOVE BROKEN RESISTANCE
-# ==========================================
-
-def find_special_bos_up_events(df, bullish_bos):
-
-    events = []
-
-    newest_allowed = len(df) - NEW_EVENT_CANDLES
-
-    for bos in bullish_bos:
-
-        bos_index = bos["index"]
-        resistance = bos["resistance"]
-
-        end_index = min(
-            len(df),
-            bos_index + MAX_SPECIAL_CROSS_CANDLES + 1
-        )
-
-        for i in range(bos_index + 1, end_index):
-
-            previous_ema200 = df["EMA200"].iloc[i - 1]
-            current_ema200 = df["EMA200"].iloc[i]
-
-            crossed_resistance = (
-                previous_ema200 <= resistance
-                and current_ema200 > resistance
-            )
-
-            if crossed_resistance and i >= newest_allowed:
-
-                events.append({
-                    "index": i,
-                    "signal": "SPECIAL BOS UP",
-                    "resistance": resistance
-                })
-
-                break
-
-    return events
-
-
-# ==========================================
-# FIND SECOND BOS DOWN
-# ==========================================
-
-def find_second_bos_down(df, initial_bos):
-
-    first_bos_index = initial_bos["index"]
-
-    for pullback_index in range(
-        first_bos_index + SWING_LENGTH + 1,
-        len(df) - SWING_LENGTH
-    ):
-
-        if not df["Swing_High"].iloc[pullback_index]:
-            continue
-
-        confirmation_index = pullback_index + SWING_LENGTH
-
-        if confirmation_index >= len(df):
-            continue
-
-        pullback_high = df["high"].iloc[pullback_index]
-
-        if pullback_high <= df["close"].iloc[first_bos_index]:
-            continue
-
-        pullback_start_low = df["low"].iloc[
-            first_bos_index + 1:pullback_index
-        ].min()
-
-        if pd.isna(pullback_start_low):
-            continue
-
-        for i in range(confirmation_index + 1, len(df)):
-
-            if df["close"].iloc[i] < pullback_start_low:
-
-                return {
-                    "index": i,
-                    "signal": "SECOND BOS DOWN",
-                    "pullback_high_index": pullback_index,
-                    "pullback_low": float(pullback_start_low)
-                }
-
-    return None
-
-
-# ==========================================
-# BULLISH RSI DIVERGENCE
-# ==========================================
-
-def find_bullish_divergence_after_bos(df, bearish_bos):
-
-    events = []
-
-    newest_allowed = len(df) - NEW_EVENT_CANDLES
-
-    qualifying_sequences = []
-
-    for initial_bos in bearish_bos:
-
-        second_bos = find_second_bos_down(
-            df,
-            initial_bos
-        )
-
-        if second_bos is not None:
-            qualifying_sequences.append(second_bos)
-
-    if not qualifying_sequences:
-        return events
-
-    latest_second_bos = max(
-        qualifying_sequences,
-        key=lambda item: item["index"]
+    candles = exchange.fetch_ohlcv(
+        symbol,
+        timeframe=timeframe,
+        limit=CANDLE_LIMIT
     )
 
-    second_bos_index = latest_second_bos["index"]
-
-    start = max(
-        second_bos_index + 1,
-        len(df) - LOOKBACK_CANDLES,
-        PIVOT_STRENGTH
-    )
-
-    end = len(df) - PIVOT_STRENGTH
-
-    pivot_lows = []
-
-    for i in range(start, end):
-
-        current_low = df["low"].iloc[i]
-
-        left = df["low"].iloc[
-            i - PIVOT_STRENGTH:i
-        ]
-
-        right = df["low"].iloc[
-            i + 1:i + PIVOT_STRENGTH + 1
-        ]
-
-        if (
-            current_low < left.min()
-            and current_low < right.min()
-        ):
-            pivot_lows.append(i)
-
-    if len(pivot_lows) < 2:
-        return events
-
-    previous = pivot_lows[-2]
-    current = pivot_lows[-1]
-
-    previous_price = df["low"].iloc[previous]
-    current_price = df["low"].iloc[current]
-
-    previous_rsi = df["RSI14"].iloc[previous]
-    current_rsi = df["RSI14"].iloc[current]
-
-    if pd.isna(previous_rsi) or pd.isna(current_rsi):
-        return events
-
-    confirmation_index = current + PIVOT_STRENGTH
-
-    if confirmation_index >= len(df):
-        return events
-
-    if (
-        current_price < previous_price
-        and current_rsi > previous_rsi
-        and confirmation_index >= newest_allowed
-    ):
-
-        events.append({
-            "index": confirmation_index,
-            "signal": "BULLISH RSI DIVERGENCE",
-            "second_bos_index": second_bos_index
-        })
-
-    return events
-
-
-# ==========================================
-# ANALYSE ONE COIN ON ONE TIMEFRAME
-# ==========================================
-
-def analyze_coin(symbol, timeframe):
-
-    candles = fetch_candles(symbol, timeframe)
-
-    if not candles or len(candles) < MIN_CANDLES:
+    if not candles or len(candles) < 220:
         return None
 
     df = pd.DataFrame(
@@ -447,208 +86,568 @@ def analyze_coin(symbol, timeframe):
         ]
     )
 
-    # Remove currently forming candle.
+    # Exclude the currently forming candle.
     df = df.iloc[:-1].copy()
-    df.reset_index(drop=True, inplace=True)
 
-    if len(df) < 200:
+    if len(df) < 220:
         return None
 
     df = calculate_indicators(df)
-
     df = detect_market_structure(
         df,
         swing_length=SWING_LENGTH
     )
 
-    bullish_bos, bearish_bos = find_qualifying_bos_events(df)
+    return df.reset_index(drop=True)
 
-    newest_allowed = len(df) - NEW_EVENT_CANDLES
+
+# =========================
+# CONFIRMED SWING POINTS
+# =========================
+
+def confirmed_swings(df):
+
+    highs = []
+    lows = []
+
+    for i in range(
+        SWING_LENGTH,
+        len(df) - SWING_LENGTH
+    ):
+
+        high_window = df["high"].iloc[
+            i - SWING_LENGTH:i + SWING_LENGTH + 1
+        ]
+
+        low_window = df["low"].iloc[
+            i - SWING_LENGTH:i + SWING_LENGTH + 1
+        ]
+
+        if df["high"].iloc[i] == high_window.max():
+            highs.append(i)
+
+        if df["low"].iloc[i] == low_window.min():
+            lows.append(i)
+
+    return highs, lows
+
+
+# =========================
+# TREND CROSSOVER
+# =========================
+
+def latest_cross(df, direction):
+
+    if direction == "BULLISH":
+        condition = (
+            (df["EMA50"] > df["EMA200"]) &
+            (df["EMA50"].shift(1) <= df["EMA200"].shift(1))
+        )
+
+    else:
+        condition = (
+            (df["EMA50"] < df["EMA200"]) &
+            (df["EMA50"].shift(1) >= df["EMA200"].shift(1))
+        )
+
+    positions = [
+        i for i, value in enumerate(condition.fillna(False))
+        if value
+    ]
+
+    return positions[-1] if positions else None
+
+
+# =========================
+# BOS UP
+# =========================
+
+def find_bos_up_events(df):
 
     events = []
 
-    for bos in bullish_bos:
-        if bos["index"] >= newest_allowed:
-            events.append(bos)
+    cross_index = latest_cross(df, "BULLISH")
 
-    for bos in bearish_bos:
-        if bos["index"] >= newest_allowed:
-            events.append(bos)
+    if cross_index is None:
+        return events
 
-    events.extend(
-        find_special_bos_up_events(df, bullish_bos)
-    )
+    swing_highs, _ = confirmed_swings(df)
 
-    events.extend(
-        find_bullish_divergence_after_bos(df, bearish_bos)
-    )
+    resistance_levels = [
+        i for i in swing_highs
+        if i > cross_index
+    ]
 
-    unique_events = {}
+    if not resistance_levels:
+        return events
 
-    for event in events:
+    highest_resistance = None
+    retest_found = False
 
-        key = (
-            event["signal"],
-            int(df["timestamp"].iloc[event["index"]])
+    for i in range(cross_index + 1, len(df)):
+
+        candle = df.iloc[i]
+
+        newly_confirmed = [
+            swing for swing in resistance_levels
+            if swing + SWING_LENGTH == i
+        ]
+
+        for swing in newly_confirmed:
+
+            level = float(df.iloc[swing]["high"])
+
+            if highest_resistance is None or level > highest_resistance:
+                highest_resistance = level
+                retest_found = False
+
+        ema200 = float(candle["EMA200"])
+
+        # Price must retest EMA200 without falling more
+        # than 0.5% below it.
+        if (
+            highest_resistance is not None
+            and float(candle["low"]) <= ema200 * (1 + EMA200_RETEST_TOLERANCE)
+            and float(candle["low"]) >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
+        ):
+            retest_found = True
+
+        if (
+            retest_found
+            and highest_resistance is not None
+            and float(candle["close"]) > highest_resistance
+            and float(candle["EMA50"]) > float(candle["EMA200"])
+            and highest_resistance > float(candle["EMA50"])
+        ):
+
+            events.append({
+                "index": i,
+                "signal": "BOS UP",
+                "resistance": highest_resistance
+            })
+
+            break
+
+    return events
+
+
+# =========================
+# SPECIAL BOS UP
+# =========================
+
+def find_special_bos_up_events(df, bullish_events):
+
+    events = []
+
+    for bos in bullish_events:
+
+        resistance = float(bos["resistance"])
+        start = int(bos["index"])
+
+        for i in range(start + 1, len(df)):
+
+            previous_ema200 = float(df.iloc[i - 1]["EMA200"])
+            current_ema200 = float(df.iloc[i]["EMA200"])
+
+            if (
+                previous_ema200 <= resistance
+                and current_ema200 > resistance
+            ):
+
+                events.append({
+                    "index": i,
+                    "signal": "SPECIAL BOS UP",
+                    "resistance": resistance
+                })
+
+                break
+
+    return events
+
+
+# =========================
+# BOS DOWN
+# =========================
+
+def find_bos_down_events(df):
+
+    events = []
+
+    cross_index = latest_cross(df, "BEARISH")
+
+    if cross_index is None:
+        return events
+
+    _, swing_lows = confirmed_swings(df)
+
+    support_levels = [
+        i for i in swing_lows
+        if i > cross_index
+    ]
+
+    if not support_levels:
+        return events
+
+    lowest_support = None
+    retest_found = False
+
+    for i in range(cross_index + 1, len(df)):
+
+        candle = df.iloc[i]
+
+        newly_confirmed = [
+            swing for swing in support_levels
+            if swing + SWING_LENGTH == i
+        ]
+
+        for swing in newly_confirmed:
+
+            level = float(df.iloc[swing]["low"])
+
+            if lowest_support is None or level < lowest_support:
+                lowest_support = level
+                retest_found = False
+
+        ema200 = float(candle["EMA200"])
+
+        # Price rallies back to EMA200.
+        if (
+            lowest_support is not None
+            and float(candle["high"]) >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
+        ):
+            retest_found = True
+
+        if (
+            retest_found
+            and lowest_support is not None
+            and float(candle["close"]) < lowest_support
+            and float(candle["EMA50"]) < float(candle["EMA200"])
+        ):
+
+            events.append({
+                "index": i,
+                "signal": "BOS DOWN",
+                "support": lowest_support
+            })
+
+            break
+
+    return events
+
+
+# =========================
+# BULLISH RSI DIVERGENCE
+# =========================
+
+def find_bullish_divergence_events(df):
+
+    events = []
+
+    cross_index = latest_cross(df, "BEARISH")
+
+    if cross_index is None:
+        return events
+
+    _, swing_lows = confirmed_swings(df)
+
+    first_break = None
+    pullback_found = False
+    previous_support = None
+
+    for i in range(cross_index + 1, len(df)):
+
+        candle = df.iloc[i]
+
+        confirmed_lows = [
+            swing for swing in swing_lows
+            if swing + SWING_LENGTH == i
+        ]
+
+        if first_break is None:
+
+            earlier_lows = [
+                swing for swing in confirmed_lows
+                if swing < i
+            ]
+
+            if earlier_lows:
+                previous_support = min(
+                    float(df.iloc[swing]["low"])
+                    for swing in swing_lows
+                    if cross_index < swing < i
+                )
+
+            if previous_support is None:
+                continue
+
+            # Initial bearish break must not exceed 1.5%.
+            if float(candle["low"]) < previous_support:
+
+                break_size = (
+                    previous_support - float(candle["low"])
+                ) / previous_support
+
+                if break_size <= DIVERGENCE_FIRST_BREAK_LIMIT:
+                    first_break = {
+                        "index": i,
+                        "support": previous_support,
+                        "low": float(candle["low"])
+                    }
+
+            continue
+
+        # Wait for price to pump back to EMA50.
+        if not pullback_found:
+
+            if (
+                float(candle["high"]) >= float(candle["EMA50"])
+                and float(candle["EMA50"]) > first_break["support"]
+            ):
+                pullback_found = True
+
+            continue
+
+        # Find a later lower low with higher RSI.
+        first_index = first_break["index"]
+
+        if i <= first_index:
+            continue
+
+        first_low = first_break["low"]
+        first_rsi = float(df.iloc[first_index]["RSI14"])
+
+        current_low = float(candle["low"])
+        current_rsi = float(candle["RSI14"])
+
+        if (
+            current_low < first_low
+            and current_rsi > first_rsi
+            and float(candle["EMA50"]) < float(candle["EMA200"])
+        ):
+
+            events.append({
+                "index": i,
+                "signal": "BULLISH RSI DIVERGENCE",
+                "first_break_index": first_index,
+                "first_low": first_low,
+                "second_low": current_low,
+                "first_rsi": first_rsi,
+                "second_rsi": current_rsi
+            })
+
+            break
+
+    return events
+
+
+# =========================
+# MARKET ANALYSIS
+# =========================
+
+def analyze_coin(symbol, timeframe, quote_volume=0):
+
+    df = prepare_data(symbol, timeframe)
+
+    if df is None:
+        return []
+
+    activity = get_activity(quote_volume)
+    latest = df.iloc[-1]
+
+    signals = []
+
+    if timeframe in TIMEFRAMES["BOS UP"]:
+
+        bullish_events = find_bos_up_events(df)
+
+        special_events = find_special_bos_up_events(
+            df,
+            bullish_events
         )
 
-        unique_events[key] = event
+        signals.extend(bullish_events)
+        signals.extend(special_events)
 
-    events = list(unique_events.values())
+    if timeframe in TIMEFRAMES["BOS DOWN"]:
 
-    events.sort(key=lambda event: event["index"])
+        signals.extend(find_bos_down_events(df))
 
-    return {
-        "symbol": symbol,
-        "timeframe": timeframe,
-        "price": df["close"].iloc[-1],
-        "chart_data": df,
-        "events": events
-    }
+    if timeframe in TIMEFRAMES["BULLISH RSI DIVERGENCE"]:
 
+        signals.extend(find_bullish_divergence_events(df))
 
-# ==========================================
-# SEND TELEGRAM ALERT
-# ==========================================
+    alerts = []
 
-def send_event_alert(coin, event):
+    for event in signals:
 
-    df = coin["chart_data"]
-    timeframe = coin["timeframe"]
+        index = event["index"]
 
-    event_index = event["index"]
-    event_candle = df.iloc[event_index]
+        # Alert only when the signal is on the latest
+        # closed candle.
+        if index != len(df) - 1:
+            continue
 
-    event_id = str(int(event_candle["timestamp"]))
+        event_id = (
+            f"{symbol}|{timeframe}|"
+            f"{event['signal']}|"
+            f"{int(df.iloc[index]['timestamp'])}"
+        )
 
-    signal = event["signal"]
-    timeframe_label = timeframe.upper()
+        alerts.append({
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "signal": event["signal"],
+            "price": float(latest["close"]),
+            "event_id": event_id,
+            "df": df,
+            "activity": activity,
+            "quote_volume": quote_volume
+        })
 
-    print(
-        f"NEW ALERT: {coin['symbol']} | "
-        f"{signal} | {timeframe_label} | "
-        f"Price: {event_candle['close']}"
-    )
-
-    send_telegram_alert(
-        symbol=coin["symbol"],
-        signal=signal,
-        price=event_candle["close"],
-        timeframe=timeframe_label,
-        df=df,
-        event_id=event_id
-    )
+    return alerts
 
 
-# ==========================================
-# SCAN MARKET
-# ==========================================
+# =========================
+# SCAN ALL OKX USDT SWAPS
+# =========================
 
-def scan_market():
+def get_usdt_swap_symbols():
 
-    symbols = get_symbols()
+    markets = exchange.load_markets()
 
-    print(
-        f"\nFound {len(symbols)} OKX USDT perpetual pairs."
-    )
+    symbols = []
 
-    print(f"Scanning timeframes: {TIMEFRAMES}")
+    for symbol, market in markets.items():
+
+        if (
+            market.get("swap")
+            and market.get("active", True)
+            and market.get("quote") == "USDT"
+        ):
+            symbols.append(symbol)
+
+    return sorted(set(symbols))
+
+
+def get_market_volumes():
+
+    volumes = {}
+
+    try:
+        tickers = exchange.fetch_tickers()
+
+        for symbol, ticker in tickers.items():
+
+            quote_volume = ticker.get("quoteVolume")
+
+            if quote_volume is None:
+                continue
+
+            volumes[symbol] = float(quote_volume)
+
+    except Exception as error:
+        print("Could not retrieve all market volumes:", error)
+
+    return volumes
+
+
+# =========================
+# MAIN SCANNER
+# =========================
+
+def run_scanner():
+
+    print("\nSTARTING OKX AI SMC SCANNER\n")
+
+    symbols = get_usdt_swap_symbols()
+    volumes = get_market_volumes()
+
+    print(f"USDT swap markets found: {len(symbols)}")
 
     successful = 0
     failed = 0
+    alerts_sent = 0
 
-    signal_counts = {
-        "BOS UP": 0,
-        "BOS DOWN": 0,
-        "SPECIAL BOS UP": 0,
-        "BULLISH RSI DIVERGENCE": 0
-    }
+    for symbol in symbols:
 
-    scan_started = time.time()
+        quote_volume = volumes.get(symbol, 0)
+        activity = get_activity(quote_volume)
 
-    for timeframe in TIMEFRAMES:
+        for timeframe in ["15m", "30m", "1h", "2h"]:
 
-        print("\n================================")
-        print(f"SCANNING TIMEFRAME: {timeframe}")
-        print("================================")
-
-        for number, symbol in enumerate(symbols, start=1):
+            if timeframe == "2h":
+                allowed_signals = [
+                    "BOS UP",
+                    "SPECIAL BOS UP"
+                ]
+            else:
+                allowed_signals = [
+                    "BOS UP",
+                    "SPECIAL BOS UP",
+                    "BOS DOWN",
+                    "BULLISH RSI DIVERGENCE"
+                ]
 
             try:
 
-                print(
-                    f"\n[{number}/{len(symbols)}] "
-                    f"{symbol} | {timeframe}"
+                alerts = analyze_coin(
+                    symbol,
+                    timeframe,
+                    quote_volume
                 )
-
-                coin = analyze_coin(symbol, timeframe)
-
-                if coin is None:
-
-                    failed += 1
-                    print("Insufficient candle data.")
-                    continue
 
                 successful += 1
 
-                print(
-                    f"Price: {coin['price']} "
-                    f"| New events: {len(coin['events'])}"
-                )
+                for alert in alerts:
 
-                for event in coin["events"]:
+                    if alert["signal"] not in allowed_signals:
+                        continue
 
-                    signal_counts[event["signal"]] += 1
+                    print(
+                        f"NEW ALERT: {symbol} | "
+                        f"{alert['signal']} | "
+                        f"{timeframe} | "
+                        f"Activity: {activity}"
+                    )
 
-                    send_event_alert(coin, event)
+                    sent = send_telegram_alert(
+                        symbol=alert["symbol"],
+                        signal=alert["signal"],
+                        price=alert["price"],
+                        timeframe=timeframe.upper(),
+                        df=alert["df"],
+                        event_id=alert["event_id"],
+                        activity=alert["activity"],
+                        quote_volume=alert["quote_volume"]
+                    )
 
-                print(f"Completed: {symbol} | {timeframe}")
+                    if sent:
+                        alerts_sent += 1
 
             except Exception as error:
 
                 failed += 1
 
                 print(
-                    f"Skipped {symbol} {timeframe}: {error}"
+                    f"ERROR: {symbol} | "
+                    f"{timeframe} | {error}"
                 )
 
-            if SCAN_DELAY:
-                time.sleep(SCAN_DELAY)
+            time.sleep(SCAN_DELAY)
 
-    elapsed = time.time() - scan_started
-
-    print("\n================================")
-    print("          SCAN SUMMARY")
-    print("================================")
-
-    print(f"Total coins: {len(symbols)}")
-    print(f"Timeframes: {len(TIMEFRAMES)}")
+    print("\nSCAN COMPLETED")
+    print(f"Markets: {len(symbols)}")
     print(f"Successful analyses: {successful}")
-    print(f"Failed or skipped: {failed}")
+    print(f"Failed analyses: {failed}")
+    print(f"Telegram alerts sent: {alerts_sent}")
+    print("\nSCANNER FINISHED\n")
 
-    for signal, count in signal_counts.items():
-        print(f"{signal}: {count}")
-
-    print(f"\nTotal scan duration: {elapsed:.2f} seconds")
-    print("\nMARKET SCAN COMPLETED!")
-
-
-# ==========================================
-# MAIN PROGRAM
-# ==========================================
 
 if __name__ == "__main__":
 
-    print("================================")
-    print("       AI SMC MARKET SCANNER")
-    print("       EXCHANGE: OKX")
-    print("       TIMEFRAMES: 15M / 30M / 1H")
-    print("       RETEST WINDOW: 24 CANDLES")
-    print("       NEW SIGNAL WINDOW: 2 CANDLES")
-    print("================================")
-
     try:
-        scan_market()
+        run_scanner()
 
-    except Exception as error:
-        print(f"\nScanner failed: {error}")
+    except Exception:
+        print("FATAL SCANNER ERROR")
+        traceback.print_exc()
