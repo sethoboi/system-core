@@ -229,16 +229,13 @@ def find_bos_up_events(df):
             ema200 * (1 - EMA200_RETEST_TOLERANCE)
         )
 
-        upper_limit = (
-            ema200 * (1 + EMA200_RETEST_TOLERANCE)
-        )
-
-        # Cancel previous retest if price drops too far.
+        # Cancel retest if price drops too far below EMA200.
         if candle_low < lower_limit:
             retest_found = False
 
-        # Accept a valid EMA200 retest.
-        elif lower_limit <= candle_low <= upper_limit:
+        # Accept ONLY if price actually touches or crosses EMA200.
+        # Price must not be more than 0.5% below EMA200.
+        elif lower_limit <= candle_low <= ema200:
             retest_found = True
 
         previous_close = float(df.iloc[i - 1]["close"])
