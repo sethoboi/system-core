@@ -115,7 +115,11 @@ def test_bos_up():
 
     df.loc[210:, "EMA50"] = 105.0
     df.loc[220, "high"] = 112.0
+
+    # Actual EMA200 touch.
     df.loc[230, "low"] = 100.0
+
+    # Resistance breakout.
     df.loc[240, "close"] = 113.0
 
     events = find_bos_up_events(df)
@@ -124,24 +128,19 @@ def test_bos_up():
     assert events[0]["index"] == 240
     assert events[0]["resistance"] == 112.0
 
-    print("PASS: BOS UP requires retest and resistance breakout.")
+    print("PASS: BOS UP accepts an actual EMA200 touch.")
 
 
-def test_bos_up_rejects_excessive_ema200_drop():
+def test_bos_up_rejects_retest_above_ema200():
     df = create_data()
 
     df.loc[210:, "EMA50"] = 105.0
-
-    # Resistance formed after golden cross.
     df.loc[220, "high"] = 112.0
 
-    # Valid EMA200 retest.
-    df.loc[230, "low"] = 100.0
+    # Price approaches EMA200 but never touches it.
+    df.loc[230, "low"] = 100.1
 
-    # Price falls more than 0.5% below EMA200.
-    df.loc[235, "low"] = 98.9
-
-    # Resistance breaks without another valid retest.
+    # Resistance breakout without an actual EMA200 touch.
     df.loc[240, "close"] = 113.0
 
     events = find_bos_up_events(df)
@@ -149,8 +148,31 @@ def test_bos_up_rejects_excessive_ema200_drop():
     assert events == []
 
     print(
-        "PASS: BOS UP rejects breakout after "
-        "an excessive EMA200 drop."
+        "PASS: BOS UP rejects retests that remain above EMA200."
+    )
+
+
+def test_bos_up_rejects_excessive_ema200_drop():
+    df = create_data()
+
+    df.loc[210:, "EMA50"] = 105.0
+    df.loc[220, "high"] = 112.0
+
+    # Valid EMA200 touch.
+    df.loc[230, "low"] = 100.0
+
+    # Price falls more than 0.5% below EMA200.
+    df.loc[235, "low"] = 98.9
+
+    # Breakout without another valid retest.
+    df.loc[240, "close"] = 113.0
+
+    events = find_bos_up_events(df)
+
+    assert events == []
+
+    print(
+        "PASS: BOS UP rejects breakout after excessive EMA200 drop."
     )
 
 
@@ -314,7 +336,9 @@ if __name__ == "__main__":
     test_wrong_alignment_rejected()
 
     test_bos_up()
+    test_bos_up_rejects_retest_above_ema200()
     test_bos_up_rejects_excessive_ema200_drop()
+
     test_bos_down()
     test_special_bos_up()
 
