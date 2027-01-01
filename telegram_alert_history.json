@@ -200,5 +200,26 @@
     ],
     "SPK/USDT:USDT|BOS DOWN|30M": [
         "1798777800000"
+    ],
+    "ADBE/USDT:USDT|BOS DOWN|15M": [
+        "1798783200000"
+    ],
+    "MRK/USDT:USDT|BOS DOWN|15M": [
+        "1798783200000"
+    ],
+    "PROVE/USDT:USDT|BOS UP|15M": [
+        "1798782300000"
+    ],
+    "SONY/USDT:USDT|BOS DOWN|15M": [
+        "1798783200000"
+    ],
+    "DIS/USDT:USDT|BULLISH RSI DIVERGENCE|30M": [
+        "1798779600000"
+    ],
+    "QUANT/USDT:USDT|BOS DOWN|30M": [
+        "1798781400000"
+    ],
+    "STRN/USDT:USDT|BOS DOWN|1H": [
+        "1798776000000"
     ]
 }
