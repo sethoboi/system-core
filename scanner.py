@@ -333,10 +333,12 @@ def find_bos_down_events(df):
             continue
 
         ema200 = float(candle["EMA200"])
+        candle_high = float(candle["high"])
 
+        # Retest must be within 0.5% of EMA200.
         if (
-            float(candle["high"])
-            >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
+            candle_high >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
+            and candle_high <= ema200 * (1 + EMA200_RETEST_TOLERANCE)
         ):
             retest_found = True
 
