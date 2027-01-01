@@ -248,5 +248,11 @@
     ],
     "WIF/USDT:USDT|BOS UP|1H": [
         "1798783200000"
+    ],
+    "ATH/USDT:USDT|BOS UP|30M": [
+        "ATH/USDT:USDT|30m|BOS UP|1798797600000"
+    ],
+    "LUNA/USDT:USDT|BOS UP|30M": [
+        "LUNA/USDT:USDT|30m|BOS UP|1798797600000"
     ]
 }
