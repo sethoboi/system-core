@@ -1,4 +1,4 @@
-import os
+
 import time
 import traceback
 
@@ -178,8 +178,6 @@ def latest_cross(df, direction):
         if value
     ]
 
-    # A missing crossover inside the available candles means
-    # the required EMA alignment may have happened earlier.
     return positions[-1] if positions else 0
 
 
@@ -205,7 +203,6 @@ def find_bos_up_events(df):
 
         candle = df.iloc[i]
 
-        # Only use swing highs after their confirmation.
         newly_confirmed = [
             swing for swing in swing_highs
             if swing + SWING_LENGTH == i
@@ -228,7 +225,6 @@ def find_bos_up_events(df):
         ema200 = float(candle["EMA200"])
         candle_low = float(candle["low"])
 
-        # EMA200 retest. Price cannot fall more than 0.5% below it.
         if (
             candle_low <= ema200 * (1 + EMA200_RETEST_TOLERANCE)
             and candle_low >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
@@ -237,7 +233,6 @@ def find_bos_up_events(df):
 
         previous_close = float(df.iloc[i - 1]["close"])
 
-        # Confirmed breakout above the highest resistance.
         if (
             retest_found
             and previous_close <= highest_resistance
@@ -339,7 +334,6 @@ def find_bos_down_events(df):
 
         ema200 = float(candle["EMA200"])
 
-        # Price rallies back to EMA200.
         if (
             float(candle["high"])
             >= ema200 * (1 - EMA200_RETEST_TOLERANCE)
@@ -348,7 +342,6 @@ def find_bos_down_events(df):
 
         previous_close = float(df.iloc[i - 1]["close"])
 
-        # Confirmed break below the lowest support.
         if (
             retest_found
             and previous_close >= lowest_support
@@ -384,100 +377,139 @@ def find_bullish_divergence_events(df):
 
     first_break = None
     pullback_found = False
-    pullback_support = None
+    pullback_index = None
 
     for i in range(cross_index + 1, len(df)):
 
         candle = df.iloc[i]
 
-        # Identify newly confirmed swing lows.
         newly_confirmed = [
             swing for swing in swing_lows
             if swing + SWING_LENGTH == i
         ]
 
+        # STAGE 1: FIRST SMALL BOS DOWN
+
         if first_break is None:
 
-            previous_swings = [
-                swing for swing in swing_lows
-                if cross_index < swing < i
-            ]
+            for swing in newly_confirmed:
 
-            if not previous_swings:
-                continue
+                previous_supports = [
+                    s for s in swing_lows
+                    if cross_index < s < swing
+                    and s + SWING_LENGTH < swing
+                ]
 
-            previous_support = min(
-                float(df.iloc[swing]["low"])
-                for swing in previous_swings
-            )
+                if not previous_supports:
+                    continue
 
-            current_low = float(candle["low"])
-
-            # First small bearish break.
-            if current_low < previous_support:
-
-                break_size = (
-                    previous_support - current_low
-                ) / previous_support
-
-                if break_size <= DIVERGENCE_FIRST_BREAK_LIMIT:
-
-                    first_break = {
-                        "index": i,
-                        "support": previous_support,
-                        "low": current_low,
-                        "rsi": float(candle["RSI14"])
-                    }
-
-            continue
-
-        # Wait for price to pump back to EMA50.
-        if not pullback_found:
-
-            if (
-                float(candle["high"]) >= float(candle["EMA50"])
-                and float(candle["EMA50"]) > first_break["support"]
-            ):
-                pullback_found = True
-
-            continue
-
-        # Establish a new support after the pullback.
-        for swing in newly_confirmed:
-
-            if swing > first_break["index"]:
-                pullback_support = float(
-                    df.iloc[swing]["low"]
+                previous_support = min(
+                    float(df.iloc[s]["low"])
+                    for s in previous_supports
                 )
 
-        if pullback_support is None:
+                first_low = float(df.iloc[swing]["low"])
+
+                if first_low >= previous_support:
+                    continue
+
+                break_size = (
+                    previous_support - first_low
+                ) / previous_support
+
+                if break_size > DIVERGENCE_FIRST_BREAK_LIMIT:
+                    continue
+
+                first_break = {
+                    "index": swing,
+                    "confirmation_index": i,
+                    "support": previous_support,
+                    "low": first_low,
+                    "rsi": float(df.iloc[swing]["RSI14"])
+                }
+
+                break
+
             continue
 
-        current_low = float(candle["low"])
-        current_rsi = float(candle["RSI14"])
+        # STAGE 2: PUMP BACK TO EMA50
 
-        previous_close = float(df.iloc[i - 1]["close"])
+        if not pullback_found:
 
-        # Second break: lower price low, higher RSI low.
-        if (
-            previous_close >= pullback_support
-            and float(candle["close"]) < pullback_support
-            and current_low < first_break["low"]
-            and current_rsi > first_break["rsi"]
-            and float(candle["EMA50"]) < float(candle["EMA200"])
-        ):
+            ema50 = float(candle["EMA50"])
 
-            events.append({
-                "index": i,
-                "signal": "BULLISH RSI DIVERGENCE",
-                "first_break_index": first_break["index"],
-                "first_low": first_break["low"],
-                "second_low": current_low,
-                "first_rsi": first_break["rsi"],
-                "second_rsi": current_rsi
-            })
+            if (
+                float(candle["high"]) >= ema50
+                and ema50 > first_break["support"]
+            ):
 
-            break
+                pullback_found = True
+                pullback_index = i
+
+            continue
+
+        # STAGE 3: CONFIRMED SECOND LOW
+
+        for swing in newly_confirmed:
+
+            if swing <= pullback_index:
+                continue
+
+            previous_supports = [
+                s for s in swing_lows
+                if pullback_index < s < swing
+                and s + SWING_LENGTH <= i
+            ]
+
+            if not previous_supports:
+                continue
+
+            pullback_support = min(
+                float(df.iloc[s]["low"])
+                for s in previous_supports
+            )
+
+            second_low = float(df.iloc[swing]["low"])
+            second_rsi = float(df.iloc[swing]["RSI14"])
+
+            lower_price_low = (
+                second_low < first_break["low"]
+            )
+
+            higher_rsi_low = (
+                second_rsi > first_break["rsi"]
+            )
+
+            support_broken = (
+                float(df.iloc[swing]["close"])
+                < pullback_support
+            )
+
+            bearish_alignment = (
+                float(candle["EMA50"])
+                < float(candle["EMA200"])
+            )
+
+            if (
+                lower_price_low
+                and higher_rsi_low
+                and support_broken
+                and bearish_alignment
+            ):
+
+                events.append({
+                    "index": i,
+                    "signal": "BULLISH RSI DIVERGENCE",
+                    "first_break_index": first_break["index"],
+                    "first_low": first_break["low"],
+                    "second_low": second_low,
+                    "first_rsi": first_break["rsi"],
+                    "second_rsi": second_rsi,
+                    "first_support": first_break["support"],
+                    "second_support": pullback_support
+                })
+
+                return events
 
     return events
 
