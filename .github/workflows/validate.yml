@@ -1,11 +1,16 @@
+
 name: Validate AI SMC Scanner
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Download project
@@ -28,8 +33,9 @@ jobs:
           python -m py_compile smc.py
           python -m py_compile telegram_alerts.py
           python -m py_compile test_strategy.py
-          python -m py_compile test_live_data.py
           python -m py_compile test_signal_accuracy.py
+          python -m py_compile test_live_data.py
+          python -m py_compile test_final_scanner.py
 
       - name: Run basic strategy tests
         run: python test_strategy.py
@@ -37,5 +43,11 @@ jobs:
       - name: Run signal accuracy tests
         run: python test_signal_accuracy.py
 
+      - name: Run live OKX data tests
+        run: python test_live_data.py
+
+      - name: Run final scanner wiring test
+        run: python test_final_scanner.py
+
       - name: Validation successful
-        run: echo "All syntax and strategy tests passed."
+        run: echo "All validation tests passed."
