@@ -9,10 +9,6 @@ import matplotlib.dates as mdates
 from matplotlib.patches import Rectangle
 
 
-# ==========================================
-# TELEGRAM SETTINGS
-# ==========================================
-
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
@@ -53,7 +49,6 @@ def event_already_sent(history, alert_key, event_id):
 
     saved_events = history.get(alert_key, [])
 
-    # Support the older history format.
     if isinstance(saved_events, str):
         saved_events = [saved_events]
 
@@ -78,7 +73,6 @@ def record_sent_event(history, alert_key, event_id):
     if event_id not in [str(item) for item in saved_events]:
         saved_events.append(event_id)
 
-    # Keep the latest 500 event IDs per signal.
     history[alert_key] = saved_events[-500:]
 
     save_alert_history(history)
@@ -184,7 +178,9 @@ def send_telegram_alert(
     price,
     timeframe="15M",
     df=None,
-    event_id=None
+    event_id=None,
+    activity="UNKNOWN",
+    quote_volume=0
 ):
 
     if not BOT_TOKEN or not CHAT_ID:
@@ -204,7 +200,6 @@ def send_telegram_alert(
 
     event_id = str(event_id)
 
-    # Stop an event already recorded as sent.
     if event_already_sent(history, alert_key, event_id):
 
         print(
@@ -219,7 +214,9 @@ def send_telegram_alert(
         f"Coin: {symbol}\n"
         f"Signal: {signal}\n"
         f"Price: {price}\n"
-        f"Timeframe: {timeframe}\n\n"
+        f"Timeframe: {timeframe}\n"
+        f"Market Activity: {activity}\n"
+        f"24H Quote Volume: ${quote_volume:,.2f}\n\n"
         f"Event time: {event_id}\n\n"
         f"Check the chart for analysis."
     )
@@ -273,7 +270,6 @@ def send_telegram_alert(
 
         if result.get("ok"):
 
-            # Save only after Telegram confirms success.
             record_sent_event(history, alert_key, event_id)
 
             print(
