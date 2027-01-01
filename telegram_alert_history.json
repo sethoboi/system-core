@@ -16,7 +16,8 @@
         "1798749000000"
     ],
     "XOM/USDT:USDT|BOS UP|15M": [
-        "1798749000000"
+        "1798749000000",
+        "1798761600000"
     ],
     "LIGHT/USDT:USDT|BOS UP|15M": [
         "1798755300000"
@@ -62,5 +63,20 @@
     ],
     "KO/USDT:USDT|BOS DOWN|30M": [
         "1798758000000"
+    ],
+    "ACH/USDT:USDT|BULLISH RSI DIVERGENCE|15M": [
+        "1798761600000"
+    ],
+    "BAC/USDT:USDT|BOS DOWN|15M": [
+        "1798760700000"
+    ],
+    "LA/USDT:USDT|BOS UP|15M": [
+        "1798760700000"
+    ],
+    "LENOVO/USDT:USDT|BOS DOWN|15M": [
+        "1798761600000"
+    ],
+    "LGELECTRONICS/USDT:USDT|BOS DOWN|30M": [
+        "1798759800000"
     ]
 }
