@@ -5,7 +5,7 @@
             "timeframe": "2h",
             "support": 0.00517,
             "resistance": 0.00638,
-            "last_price": 0.00502,
+            "last_price": 0.00517,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -14,7 +14,7 @@
             "timeframe": "30m",
             "support": 132.22,
             "resistance": 136.21,
-            "last_price": 132.3,
+            "last_price": 132.29,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -23,7 +23,7 @@
             "timeframe": "2h",
             "support": 16.933,
             "resistance": 18.024,
-            "last_price": 16.669,
+            "last_price": 16.687,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -32,7 +32,7 @@
             "timeframe": "1h",
             "support": 37.18,
             "resistance": 37.721,
-            "last_price": 36.845,
+            "last_price": 36.945,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -41,7 +41,7 @@
             "timeframe": "30m",
             "support": 76.47,
             "resistance": 82.54,
-            "last_price": 76.36,
+            "last_price": 76.39,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -50,7 +50,7 @@
             "timeframe": "15m",
             "support": 3.353,
             "resistance": 3.356,
-            "last_price": 3.349,
+            "last_price": 3.345,
             "armed": true,
             "created_at": "2027-01-02 11:15:00"
         },
@@ -59,7 +59,7 @@
             "timeframe": "2h",
             "support": 0.03999,
             "resistance": 0.04472,
-            "last_price": 0.0399,
+            "last_price": 0.04036,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -68,7 +68,7 @@
             "timeframe": "15m",
             "support": 0.0917,
             "resistance": 0.1073,
-            "last_price": 0.0919,
+            "last_price": 0.0923,
             "armed": true,
             "created_at": "2027-01-02 11:30:00"
         },
@@ -77,7 +77,7 @@
             "timeframe": "2h",
             "support": 0.00864,
             "resistance": 0.01496,
-            "last_price": 0.0084,
+            "last_price": 0.00855,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -86,7 +86,7 @@
             "timeframe": "2h",
             "support": 0.007689,
             "resistance": 0.009046,
-            "last_price": 0.007643,
+            "last_price": 0.007697,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -104,7 +104,7 @@
             "timeframe": "1h",
             "support": 77.09,
             "resistance": 77.86,
-            "last_price": 76.93,
+            "last_price": 76.92,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -113,7 +113,7 @@
             "timeframe": "30m",
             "support": 2.946,
             "resistance": 3.519,
-            "last_price": 2.946,
+            "last_price": 2.944,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -122,7 +122,7 @@
             "timeframe": "15m",
             "support": 65.82,
             "resistance": 66.04,
-            "last_price": 65.65,
+            "last_price": 65.66,
             "armed": true,
             "created_at": "2027-01-02 11:45:00"
         },
@@ -131,7 +131,7 @@
             "timeframe": "15m",
             "support": 780.94,
             "resistance": 808.35,
-            "last_price": 773.83,
+            "last_price": 774.17,
             "armed": true,
             "created_at": "2027-01-02 11:45:00"
         },
@@ -140,7 +140,7 @@
             "timeframe": "2h",
             "support": 37.18,
             "resistance": 37.721,
-            "last_price": 36.845,
+            "last_price": 36.945,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -176,7 +176,7 @@
             "timeframe": "15m",
             "support": 401.67,
             "resistance": 409.68,
-            "last_price": 401.59,
+            "last_price": 402.32,
             "armed": true,
             "created_at": "2027-01-02 12:00:00"
         },
@@ -203,7 +203,7 @@
             "timeframe": "1h",
             "support": 25.093,
             "resistance": 28.935,
-            "last_price": 25.108,
+            "last_price": 25.117,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -221,7 +221,7 @@
             "timeframe": "2h",
             "support": 77.09,
             "resistance": 77.86,
-            "last_price": 76.93,
+            "last_price": 76.92,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -230,7 +230,7 @@
             "timeframe": "15m",
             "support": 0.3232,
             "resistance": 0.3536,
-            "last_price": 0.3217,
+            "last_price": 0.3233,
             "armed": true,
             "created_at": "2027-01-02 12:30:00"
         },
@@ -239,7 +239,7 @@
             "timeframe": "15m",
             "support": 1328.49,
             "resistance": 1376.18,
-            "last_price": 1312.53,
+            "last_price": 1314.61,
             "armed": true,
             "created_at": "2027-01-02 12:30:00"
         },
@@ -248,7 +248,7 @@
             "timeframe": "1h",
             "support": 0.2305,
             "resistance": 0.3249,
-            "last_price": 0.2302,
+            "last_price": 0.2317,
             "armed": true,
             "created_at": "2027-01-02 12:00:00"
         },
@@ -257,7 +257,7 @@
             "timeframe": "1h",
             "support": 0.6329,
             "resistance": 0.6963,
-            "last_price": 0.6176,
+            "last_price": 0.6249,
             "armed": true,
             "created_at": "2027-01-02 12:00:00"
         },
@@ -266,7 +266,7 @@
             "timeframe": "30m",
             "support": 98.35,
             "resistance": 98.74,
-            "last_price": 98.12,
+            "last_price": 98.31,
             "armed": true,
             "created_at": "2027-01-02 13:00:00"
         },
@@ -275,7 +275,7 @@
             "timeframe": "1h",
             "support": 0.02545,
             "resistance": 0.02823,
-            "last_price": 0.02516,
+            "last_price": 0.02543,
             "armed": true,
             "created_at": "2027-01-02 12:00:00"
         },
@@ -284,7 +284,7 @@
             "timeframe": "30m",
             "support": 0.10634,
             "resistance": 0.1194,
-            "last_price": 0.10582,
+            "last_price": 0.10715,
             "armed": true,
             "created_at": "2027-01-02 13:30:00"
         },
@@ -293,7 +293,7 @@
             "timeframe": "1h",
             "support": 0.10634,
             "resistance": 0.14774,
-            "last_price": 0.10582,
+            "last_price": 0.10715,
             "armed": true,
             "created_at": "2027-01-02 13:00:00"
         },
@@ -302,7 +302,7 @@
             "timeframe": "1h",
             "support": 0.3738,
             "resistance": 0.6461,
-            "last_price": 0.3608,
+            "last_price": 0.3672,
             "armed": true,
             "created_at": "2027-01-02 13:00:00"
         },
@@ -311,7 +311,7 @@
             "timeframe": "15m",
             "support": 0.0302,
             "resistance": 0.0309,
-            "last_price": 0.0304,
+            "last_price": 0.03029,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -320,7 +320,7 @@
             "timeframe": "15m",
             "support": 0.1058,
             "resistance": 0.1136,
-            "last_price": 0.1053,
+            "last_price": 0.1063,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -329,7 +329,7 @@
             "timeframe": "15m",
             "support": 98.92,
             "resistance": 105.01,
-            "last_price": 98.37,
+            "last_price": 98.7,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -338,7 +338,7 @@
             "timeframe": "15m",
             "support": 23.96,
             "resistance": 26.76,
-            "last_price": 23.89,
+            "last_price": 24.0,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -347,7 +347,7 @@
             "timeframe": "15m",
             "support": 0.0192,
             "resistance": 0.0288,
-            "last_price": 0.0186,
+            "last_price": 0.0189,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -356,7 +356,7 @@
             "timeframe": "15m",
             "support": 2.425,
             "resistance": 2.562,
-            "last_price": 2.404,
+            "last_price": 2.418,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -365,7 +365,7 @@
             "timeframe": "15m",
             "support": 649.6,
             "resistance": 672.6,
-            "last_price": 642.5,
+            "last_price": 644.6,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -374,7 +374,7 @@
             "timeframe": "15m",
             "support": 4.261,
             "resistance": 4.85,
-            "last_price": 4.225,
+            "last_price": 4.245,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -383,7 +383,7 @@
             "timeframe": "15m",
             "support": 0.3231,
             "resistance": 0.3536,
-            "last_price": 0.3217,
+            "last_price": 0.3233,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -392,7 +392,7 @@
             "timeframe": "15m",
             "support": 0.0438,
             "resistance": 0.0479,
-            "last_price": 0.0433,
+            "last_price": 0.0438,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -401,7 +401,7 @@
             "timeframe": "15m",
             "support": 0.0881,
             "resistance": 0.1056,
-            "last_price": 0.0868,
+            "last_price": 0.0864,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -410,7 +410,7 @@
             "timeframe": "15m",
             "support": 24.675,
             "resistance": 26.24,
-            "last_price": 24.658,
+            "last_price": 24.602,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -419,7 +419,7 @@
             "timeframe": "15m",
             "support": 56.005,
             "resistance": 61.403,
-            "last_price": 55.753,
+            "last_price": 55.835,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -428,7 +428,7 @@
             "timeframe": "15m",
             "support": 207.06,
             "resistance": 219.59,
-            "last_price": 205.6,
+            "last_price": 205.73,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -437,7 +437,7 @@
             "timeframe": "15m",
             "support": 8.017,
             "resistance": 8.262,
-            "last_price": 7.971,
+            "last_price": 7.979,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -446,7 +446,7 @@
             "timeframe": "15m",
             "support": 73.7,
             "resistance": 75.86,
-            "last_price": 73.51,
+            "last_price": 73.59,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -455,7 +455,7 @@
             "timeframe": "2h",
             "support": 8.361,
             "resistance": 9.556,
-            "last_price": 8.317,
+            "last_price": 8.356,
             "armed": true,
             "created_at": "2027-01-02 12:00:00"
         },
@@ -464,7 +464,7 @@
             "timeframe": "30m",
             "support": 30.92,
             "resistance": 38.59,
-            "last_price": 30.18,
+            "last_price": 30.51,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -473,7 +473,7 @@
             "timeframe": "30m",
             "support": 41.93,
             "resistance": 47.08,
-            "last_price": 41.8,
+            "last_price": 42.0,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -482,7 +482,7 @@
             "timeframe": "30m",
             "support": 7.024,
             "resistance": 7.634,
-            "last_price": 6.969,
+            "last_price": 7.015,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -491,7 +491,7 @@
             "timeframe": "30m",
             "support": 89.97,
             "resistance": 99.38,
-            "last_price": 89.87,
+            "last_price": 90.22,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -500,7 +500,7 @@
             "timeframe": "30m",
             "support": 0.04087,
             "resistance": 0.047,
-            "last_price": 0.04077,
+            "last_price": 0.04092,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -509,7 +509,7 @@
             "timeframe": "30m",
             "support": 0.10222,
             "resistance": 0.11661,
-            "last_price": 0.10142,
+            "last_price": 0.1019,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -518,7 +518,7 @@
             "timeframe": "15m",
             "support": 81.58,
             "resistance": 92.85,
-            "last_price": 81.53,
+            "last_price": 82.11,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -527,7 +527,7 @@
             "timeframe": "30m",
             "support": 11.983,
             "resistance": 13.625,
-            "last_price": 11.832,
+            "last_price": 11.913,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -536,7 +536,7 @@
             "timeframe": "30m",
             "support": 449.35,
             "resistance": 476.18,
-            "last_price": 447.59,
+            "last_price": 450.04,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -545,7 +545,7 @@
             "timeframe": "15m",
             "support": 149.33,
             "resistance": 159.21,
-            "last_price": 148.47,
+            "last_price": 149.29,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -554,7 +554,7 @@
             "timeframe": "30m",
             "support": 193.41,
             "resistance": 211.48,
-            "last_price": 192.44,
+            "last_price": 193.34,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -563,7 +563,7 @@
             "timeframe": "15m",
             "support": 0.6845,
             "resistance": 0.7595,
-            "last_price": 0.6679,
+            "last_price": 0.6753,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -572,7 +572,7 @@
             "timeframe": "15m",
             "support": 577.34,
             "resistance": 627.29,
-            "last_price": 574.78,
+            "last_price": 578.02,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -581,7 +581,7 @@
             "timeframe": "15m",
             "support": 120.35,
             "resistance": 125.17,
-            "last_price": 120.0,
+            "last_price": 120.61,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -590,7 +590,7 @@
             "timeframe": "30m",
             "support": 106.57,
             "resistance": 126.96,
-            "last_price": 106.47,
+            "last_price": 106.79,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -599,7 +599,7 @@
             "timeframe": "30m",
             "support": 335.0,
             "resistance": 357.4,
-            "last_price": 333.22,
+            "last_price": 334.27,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -608,7 +608,7 @@
             "timeframe": "30m",
             "support": 228.65,
             "resistance": 252.9,
-            "last_price": 227.16,
+            "last_price": 228.21,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -617,7 +617,7 @@
             "timeframe": "15m",
             "support": 0.05127,
             "resistance": 0.056,
-            "last_price": 0.05043,
+            "last_price": 0.05089,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -626,7 +626,7 @@
             "timeframe": "30m",
             "support": 0.0302,
             "resistance": 0.03254,
-            "last_price": 0.0304,
+            "last_price": 0.03029,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -635,7 +635,7 @@
             "timeframe": "30m",
             "support": 0.1058,
             "resistance": 0.1136,
-            "last_price": 0.1053,
+            "last_price": 0.1063,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -644,7 +644,7 @@
             "timeframe": "15m",
             "support": 0.04697,
             "resistance": 0.05433,
-            "last_price": 0.04656,
+            "last_price": 0.04728,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -653,7 +653,7 @@
             "timeframe": "30m",
             "support": 0.0472,
             "resistance": 0.05722,
-            "last_price": 0.04656,
+            "last_price": 0.04728,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -662,7 +662,7 @@
             "timeframe": "15m",
             "support": 16.57,
             "resistance": 17.03,
-            "last_price": 16.51,
+            "last_price": 16.67,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -671,7 +671,7 @@
             "timeframe": "15m",
             "support": 231.41,
             "resistance": 237.45,
-            "last_price": 231.1,
+            "last_price": 231.51,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -680,7 +680,7 @@
             "timeframe": "30m",
             "support": 649.6,
             "resistance": 699.4,
-            "last_price": 642.5,
+            "last_price": 644.6,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -689,7 +689,7 @@
             "timeframe": "30m",
             "support": 0.10924,
             "resistance": 0.16418,
-            "last_price": 0.10508,
+            "last_price": 0.1063,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -698,7 +698,7 @@
             "timeframe": "30m",
             "support": 207.06,
             "resistance": 219.59,
-            "last_price": 205.6,
+            "last_price": 205.73,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -716,7 +716,7 @@
             "timeframe": "30m",
             "support": 56.005,
             "resistance": 64.5,
-            "last_price": 55.753,
+            "last_price": 55.835,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -725,7 +725,7 @@
             "timeframe": "30m",
             "support": 4.46,
             "resistance": 5.154,
-            "last_price": 4.465,
+            "last_price": 4.474,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -734,7 +734,7 @@
             "timeframe": "15m",
             "support": 2.739,
             "resistance": 2.977,
-            "last_price": 2.736,
+            "last_price": 2.735,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -743,7 +743,7 @@
             "timeframe": "30m",
             "support": 80.77,
             "resistance": 86.67,
-            "last_price": 80.46,
+            "last_price": 81.09,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -752,7 +752,7 @@
             "timeframe": "30m",
             "support": 5.283,
             "resistance": 6.668,
-            "last_price": 5.223,
+            "last_price": 5.307,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -761,7 +761,7 @@
             "timeframe": "1h",
             "support": 41.93,
             "resistance": 47.08,
-            "last_price": 41.8,
+            "last_price": 42.0,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -770,7 +770,7 @@
             "timeframe": "30m",
             "support": 12.611,
             "resistance": 14.558,
-            "last_price": 12.5,
+            "last_price": 12.712,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -779,7 +779,7 @@
             "timeframe": "1h",
             "support": 7.024,
             "resistance": 7.941,
-            "last_price": 6.969,
+            "last_price": 7.016,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -788,7 +788,7 @@
             "timeframe": "1h",
             "support": 89.97,
             "resistance": 99.28,
-            "last_price": 89.87,
+            "last_price": 90.22,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -797,7 +797,7 @@
             "timeframe": "1h",
             "support": 0.04087,
             "resistance": 0.047,
-            "last_price": 0.04077,
+            "last_price": 0.04092,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -806,7 +806,7 @@
             "timeframe": "1h",
             "support": 0.10222,
             "resistance": 0.11661,
-            "last_price": 0.10142,
+            "last_price": 0.1019,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -815,7 +815,7 @@
             "timeframe": "30m",
             "support": 81.58,
             "resistance": 92.85,
-            "last_price": 81.51,
+            "last_price": 82.11,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -824,7 +824,7 @@
             "timeframe": "1h",
             "support": 81.58,
             "resistance": 97.75,
-            "last_price": 81.51,
+            "last_price": 82.11,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -833,7 +833,7 @@
             "timeframe": "1h",
             "support": 449.35,
             "resistance": 476.18,
-            "last_price": 447.59,
+            "last_price": 450.04,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -842,7 +842,7 @@
             "timeframe": "1h",
             "support": 11.983,
             "resistance": 13.537,
-            "last_price": 11.832,
+            "last_price": 11.913,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -851,7 +851,7 @@
             "timeframe": "1h",
             "support": 36.12,
             "resistance": 41.24,
-            "last_price": 36.0,
+            "last_price": 36.22,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -860,7 +860,7 @@
             "timeframe": "30m",
             "support": 53.54,
             "resistance": 56.92,
-            "last_price": 53.4,
+            "last_price": 53.65,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -869,7 +869,7 @@
             "timeframe": "1h",
             "support": 53.54,
             "resistance": 56.84,
-            "last_price": 53.4,
+            "last_price": 53.65,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -878,7 +878,7 @@
             "timeframe": "30m",
             "support": 149.33,
             "resistance": 159.21,
-            "last_price": 148.47,
+            "last_price": 149.29,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -887,7 +887,7 @@
             "timeframe": "1h",
             "support": 149.33,
             "resistance": 165.89,
-            "last_price": 148.47,
+            "last_price": 149.29,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -896,7 +896,7 @@
             "timeframe": "30m",
             "support": 330.72,
             "resistance": 347.88,
-            "last_price": 329.43,
+            "last_price": 330.62,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -905,7 +905,7 @@
             "timeframe": "1h",
             "support": 330.72,
             "resistance": 347.88,
-            "last_price": 329.43,
+            "last_price": 330.62,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -914,7 +914,7 @@
             "timeframe": "1h",
             "support": 67.2,
             "resistance": 74.74,
-            "last_price": 66.72,
+            "last_price": 67.05,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -923,7 +923,7 @@
             "timeframe": "30m",
             "support": 577.34,
             "resistance": 627.29,
-            "last_price": 574.78,
+            "last_price": 578.02,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -932,7 +932,7 @@
             "timeframe": "15m",
             "support": 263.78,
             "resistance": 272.73,
-            "last_price": 264.16,
+            "last_price": 264.52,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -941,7 +941,7 @@
             "timeframe": "30m",
             "support": 106.66,
             "resistance": 118.97,
-            "last_price": 106.4,
+            "last_price": 106.83,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -950,7 +950,7 @@
             "timeframe": "30m",
             "support": 125.18,
             "resistance": 136.75,
-            "last_price": 124.84,
+            "last_price": 125.61,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -959,7 +959,7 @@
             "timeframe": "30m",
             "support": 120.35,
             "resistance": 125.17,
-            "last_price": 120.0,
+            "last_price": 120.61,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -968,7 +968,7 @@
             "timeframe": "1h",
             "support": 27.84,
             "resistance": 33.15,
-            "last_price": 27.73,
+            "last_price": 27.92,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -977,7 +977,7 @@
             "timeframe": "1h",
             "support": 8.32,
             "resistance": 10.28,
-            "last_price": 8.21,
+            "last_price": 8.29,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -986,7 +986,7 @@
             "timeframe": "1h",
             "support": 335.0,
             "resistance": 357.4,
-            "last_price": 333.22,
+            "last_price": 334.27,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -995,7 +995,7 @@
             "timeframe": "15m",
             "support": 50.37,
             "resistance": 54.8,
-            "last_price": 50.06,
+            "last_price": 50.34,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1004,7 +1004,7 @@
             "timeframe": "30m",
             "support": 0.05127,
             "resistance": 0.056,
-            "last_price": 0.05043,
+            "last_price": 0.05089,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1013,7 +1013,7 @@
             "timeframe": "30m",
             "support": 342.6,
             "resistance": 367.53,
-            "last_price": 342.38,
+            "last_price": 343.99,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1022,7 +1022,7 @@
             "timeframe": "1h",
             "support": 0.0351,
             "resistance": 0.04202,
-            "last_price": 0.03442,
+            "last_price": 0.03493,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1031,7 +1031,7 @@
             "timeframe": "30m",
             "support": 29.67,
             "resistance": 34.53,
-            "last_price": 29.62,
+            "last_price": 29.81,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1040,7 +1040,7 @@
             "timeframe": "1h",
             "support": 29.67,
             "resistance": 37.39,
-            "last_price": 29.62,
+            "last_price": 29.81,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1049,7 +1049,7 @@
             "timeframe": "30m",
             "support": 8.103,
             "resistance": 10.352,
-            "last_price": 8.068,
+            "last_price": 8.175,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1058,7 +1058,7 @@
             "timeframe": "30m",
             "support": 26.22,
             "resistance": 29.58,
-            "last_price": 25.93,
+            "last_price": 26.27,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1067,7 +1067,7 @@
             "timeframe": "15m",
             "support": 0.003234,
             "resistance": 0.0036,
-            "last_price": 0.003223,
+            "last_price": 0.003246,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1076,7 +1076,7 @@
             "timeframe": "30m",
             "support": 10.753,
             "resistance": 13.648,
-            "last_price": 10.699,
+            "last_price": 10.849,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1085,7 +1085,7 @@
             "timeframe": "1h",
             "support": 10.753,
             "resistance": 14.487,
-            "last_price": 10.699,
+            "last_price": 10.849,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1094,7 +1094,7 @@
             "timeframe": "15m",
             "support": 0.0003225,
             "resistance": 0.0003786,
-            "last_price": 0.0003202,
+            "last_price": 0.000324,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1103,7 +1103,7 @@
             "timeframe": "1h",
             "support": 0.0302,
             "resistance": 0.03367,
-            "last_price": 0.0304,
+            "last_price": 0.03029,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1112,7 +1112,7 @@
             "timeframe": "30m",
             "support": 23.96,
             "resistance": 29.13,
-            "last_price": 23.89,
+            "last_price": 24.0,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1121,7 +1121,7 @@
             "timeframe": "1h",
             "support": 185.12,
             "resistance": 213.82,
-            "last_price": 184.06,
+            "last_price": 185.17,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1130,7 +1130,7 @@
             "timeframe": "15m",
             "support": 102.82,
             "resistance": 105.06,
-            "last_price": 102.16,
+            "last_price": 102.15,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1139,7 +1139,7 @@
             "timeframe": "15m",
             "support": 0.02535,
             "resistance": 0.02823,
-            "last_price": 0.02516,
+            "last_price": 0.02543,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1148,7 +1148,7 @@
             "timeframe": "30m",
             "support": 0.0438,
             "resistance": 0.0484,
-            "last_price": 0.0433,
+            "last_price": 0.0438,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1157,7 +1157,7 @@
             "timeframe": "1h",
             "support": 0.0438,
             "resistance": 0.0502,
-            "last_price": 0.0433,
+            "last_price": 0.0438,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1166,7 +1166,7 @@
             "timeframe": "30m",
             "support": 2.425,
             "resistance": 2.562,
-            "last_price": 2.404,
+            "last_price": 2.418,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1175,7 +1175,7 @@
             "timeframe": "1h",
             "support": 2.425,
             "resistance": 2.562,
-            "last_price": 2.404,
+            "last_price": 2.418,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1184,7 +1184,7 @@
             "timeframe": "30m",
             "support": 4.261,
             "resistance": 4.85,
-            "last_price": 4.225,
+            "last_price": 4.245,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1193,7 +1193,7 @@
             "timeframe": "15m",
             "support": 0.003645,
             "resistance": 0.00405,
-            "last_price": 0.003642,
+            "last_price": 0.003688,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1202,7 +1202,7 @@
             "timeframe": "30m",
             "support": 73.7,
             "resistance": 75.86,
-            "last_price": 73.51,
+            "last_price": 73.59,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1211,7 +1211,7 @@
             "timeframe": "1h",
             "support": 73.7,
             "resistance": 75.86,
-            "last_price": 73.51,
+            "last_price": 73.59,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1220,7 +1220,7 @@
             "timeframe": "30m",
             "support": 1.111,
             "resistance": 1.356,
-            "last_price": 1.107,
+            "last_price": 1.115,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1229,7 +1229,7 @@
             "timeframe": "1h",
             "support": 1.111,
             "resistance": 1.351,
-            "last_price": 1.107,
+            "last_price": 1.115,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1238,7 +1238,7 @@
             "timeframe": "15m",
             "support": 5.285,
             "resistance": 5.401,
-            "last_price": 5.27,
+            "last_price": 5.288,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1247,7 +1247,7 @@
             "timeframe": "30m",
             "support": 5.29,
             "resistance": 5.498,
-            "last_price": 5.27,
+            "last_price": 5.288,
             "armed": true,
             "created_at": "2027-01-02 14:30:00"
         },
@@ -1256,7 +1256,7 @@
             "timeframe": "1h",
             "support": 5.29,
             "resistance": 6.037,
-            "last_price": 5.27,
+            "last_price": 5.288,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1265,7 +1265,7 @@
             "timeframe": "30m",
             "support": 9.901,
             "resistance": 10.028,
-            "last_price": 9.889,
+            "last_price": 9.891,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1274,7 +1274,7 @@
             "timeframe": "15m",
             "support": 0.072,
             "resistance": 0.07928,
-            "last_price": 0.07209,
+            "last_price": 0.07293,
             "armed": true,
             "created_at": "2027-01-02 15:15:00"
         },
@@ -1283,7 +1283,7 @@
             "timeframe": "15m",
             "support": 46371.4,
             "resistance": 49636.2,
-            "last_price": 46903.2,
+            "last_price": 47009.3,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1292,7 +1292,7 @@
             "timeframe": "30m",
             "support": 0.7136,
             "resistance": 0.7772,
-            "last_price": 0.7117,
+            "last_price": 0.714,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1301,7 +1301,7 @@
             "timeframe": "15m",
             "support": 41.822,
             "resistance": 42.169,
-            "last_price": 41.85,
+            "last_price": 41.883,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1310,7 +1310,7 @@
             "timeframe": "15m",
             "support": 130.29,
             "resistance": 137.65,
-            "last_price": 130.89,
+            "last_price": 131.86,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1319,7 +1319,7 @@
             "timeframe": "30m",
             "support": 649.39,
             "resistance": 672.76,
-            "last_price": 649.48,
+            "last_price": 651.53,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1328,7 +1328,7 @@
             "timeframe": "30m",
             "support": 653.46,
             "resistance": 783.86,
-            "last_price": 653.72,
+            "last_price": 656.81,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1337,7 +1337,7 @@
             "timeframe": "30m",
             "support": 0.04309,
             "resistance": 0.04684,
-            "last_price": 0.04326,
+            "last_price": 0.04353,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1346,7 +1346,7 @@
             "timeframe": "30m",
             "support": 47.03,
             "resistance": 54.06,
-            "last_price": 47.04,
+            "last_price": 47.46,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1355,7 +1355,7 @@
             "timeframe": "30m",
             "support": 0.5149,
             "resistance": 0.569,
-            "last_price": 0.5125,
+            "last_price": 0.5152,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1364,7 +1364,7 @@
             "timeframe": "30m",
             "support": 111.52,
             "resistance": 125.74,
-            "last_price": 111.44,
+            "last_price": 112.11,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1373,7 +1373,7 @@
             "timeframe": "15m",
             "support": 0.08633,
             "resistance": 0.09739,
-            "last_price": 0.08712,
+            "last_price": 0.08771,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1382,7 +1382,7 @@
             "timeframe": "30m",
             "support": 790.7,
             "resistance": 886.65,
-            "last_price": 790.33,
+            "last_price": 795.63,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1391,7 +1391,7 @@
             "timeframe": "30m",
             "support": 713.33,
             "resistance": 738.85,
-            "last_price": 712.8,
+            "last_price": 713.84,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1400,7 +1400,7 @@
             "timeframe": "30m",
             "support": 4.49,
             "resistance": 5.183,
-            "last_price": 4.456,
+            "last_price": 4.487,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1409,7 +1409,7 @@
             "timeframe": "30m",
             "support": 0.2987,
             "resistance": 0.3483,
-            "last_price": 0.2989,
+            "last_price": 0.3007,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1418,7 +1418,7 @@
             "timeframe": "30m",
             "support": 0.6845,
             "resistance": 0.7595,
-            "last_price": 0.6679,
+            "last_price": 0.6753,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1427,7 +1427,7 @@
             "timeframe": "30m",
             "support": 33.152,
             "resistance": 42.224,
-            "last_price": 33.565,
+            "last_price": 33.638,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1436,7 +1436,7 @@
             "timeframe": "30m",
             "support": 684.41,
             "resistance": 733.69,
-            "last_price": 685.47,
+            "last_price": 686.61,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1445,7 +1445,7 @@
             "timeframe": "30m",
             "support": 263.78,
             "resistance": 272.73,
-            "last_price": 264.16,
+            "last_price": 264.52,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1454,7 +1454,7 @@
             "timeframe": "30m",
             "support": 9.761,
             "resistance": 14.33,
-            "last_price": 9.762,
+            "last_price": 9.864,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1463,7 +1463,7 @@
             "timeframe": "15m",
             "support": 174.28,
             "resistance": 186.18,
-            "last_price": 176.37,
+            "last_price": 177.12,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1472,7 +1472,7 @@
             "timeframe": "30m",
             "support": 447.36,
             "resistance": 467.89,
-            "last_price": 448.67,
+            "last_price": 449.59,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1481,7 +1481,7 @@
             "timeframe": "30m",
             "support": 1.296,
             "resistance": 1.32,
-            "last_price": 1.292,
+            "last_price": 1.314,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1490,7 +1490,7 @@
             "timeframe": "15m",
             "support": 0.2606,
             "resistance": 0.2941,
-            "last_price": 0.2622,
+            "last_price": 0.2642,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1499,7 +1499,7 @@
             "timeframe": "30m",
             "support": 0.09075,
             "resistance": 0.12039,
-            "last_price": 0.09081,
+            "last_price": 0.09248,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1508,7 +1508,7 @@
             "timeframe": "30m",
             "support": 50.37,
             "resistance": 56.97,
-            "last_price": 50.06,
+            "last_price": 50.34,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1517,7 +1517,7 @@
             "timeframe": "30m",
             "support": 0.2921,
             "resistance": 0.3527,
-            "last_price": 0.2942,
+            "last_price": 0.2967,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1526,7 +1526,7 @@
             "timeframe": "15m",
             "support": 21.593,
             "resistance": 29.254,
-            "last_price": 21.67,
+            "last_price": 21.803,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1535,7 +1535,7 @@
             "timeframe": "15m",
             "support": 0.02029,
             "resistance": 0.0219,
-            "last_price": 0.02038,
+            "last_price": 0.02048,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1544,7 +1544,7 @@
             "timeframe": "15m",
             "support": 0.00858,
             "resistance": 0.00932,
-            "last_price": 0.00856,
+            "last_price": 0.00853,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1553,7 +1553,7 @@
             "timeframe": "30m",
             "support": 6.18,
             "resistance": 6.87,
-            "last_price": 6.18,
+            "last_price": 6.21,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1562,7 +1562,7 @@
             "timeframe": "30m",
             "support": 0.001761,
             "resistance": 0.001941,
-            "last_price": 0.001775,
+            "last_price": 0.001797,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1571,7 +1571,7 @@
             "timeframe": "30m",
             "support": 7152.2,
             "resistance": 7343.3,
-            "last_price": 7149.8,
+            "last_price": 7152.9,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1580,7 +1580,7 @@
             "timeframe": "15m",
             "support": 50.79,
             "resistance": 55.74,
-            "last_price": 50.86,
+            "last_price": 50.91,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1589,7 +1589,7 @@
             "timeframe": "30m",
             "support": 0.003234,
             "resistance": 0.0036,
-            "last_price": 0.003223,
+            "last_price": 0.003246,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1598,7 +1598,7 @@
             "timeframe": "30m",
             "support": 0.0003225,
             "resistance": 0.0003786,
-            "last_price": 0.0003202,
+            "last_price": 0.000324,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1607,7 +1607,7 @@
             "timeframe": "2h",
             "support": 0.03612,
             "resistance": 0.04311,
-            "last_price": 0.03576,
+            "last_price": 0.03634,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1616,7 +1616,7 @@
             "timeframe": "30m",
             "support": 0.03302,
             "resistance": 0.04701,
-            "last_price": 0.03233,
+            "last_price": 0.03257,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1625,7 +1625,7 @@
             "timeframe": "2h",
             "support": 0.002023,
             "resistance": 0.003446,
-            "last_price": 0.001986,
+            "last_price": 0.001998,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1634,7 +1634,7 @@
             "timeframe": "1h",
             "support": 34.32,
             "resistance": 40.88,
-            "last_price": 34.29,
+            "last_price": 34.35,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1643,7 +1643,7 @@
             "timeframe": "30m",
             "support": 0.002971,
             "resistance": 0.003442,
-            "last_price": 0.002945,
+            "last_price": 0.002993,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1652,7 +1652,7 @@
             "timeframe": "15m",
             "support": 76.53,
             "resistance": 79.12,
-            "last_price": 76.23,
+            "last_price": 76.22,
             "armed": true,
             "created_at": "2027-01-02 15:45:00"
         },
@@ -1661,7 +1661,7 @@
             "timeframe": "30m",
             "support": 76.53,
             "resistance": 78.5,
-            "last_price": 76.23,
+            "last_price": 76.22,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1679,7 +1679,7 @@
             "timeframe": "1h",
             "support": 18.54,
             "resistance": 21.7,
-            "last_price": 18.49,
+            "last_price": 18.5,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1688,7 +1688,7 @@
             "timeframe": "1h",
             "support": 0.02563,
             "resistance": 0.02844,
-            "last_price": 0.02567,
+            "last_price": 0.02597,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1697,7 +1697,7 @@
             "timeframe": "1h",
             "support": 0.0881,
             "resistance": 0.1165,
-            "last_price": 0.0868,
+            "last_price": 0.0864,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1706,7 +1706,7 @@
             "timeframe": "2h",
             "support": 0.0881,
             "resistance": 0.1247,
-            "last_price": 0.0868,
+            "last_price": 0.0864,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1715,7 +1715,7 @@
             "timeframe": "1h",
             "support": 2.648,
             "resistance": 2.899,
-            "last_price": 2.637,
+            "last_price": 2.661,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1724,7 +1724,7 @@
             "timeframe": "2h",
             "support": 5.29,
             "resistance": 5.829,
-            "last_price": 5.27,
+            "last_price": 5.288,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1733,7 +1733,7 @@
             "timeframe": "2h",
             "support": 0.766,
             "resistance": 0.968,
-            "last_price": 0.751,
+            "last_price": 0.763,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1742,7 +1742,7 @@
             "timeframe": "1h",
             "support": 0.608,
             "resistance": 0.845,
-            "last_price": 0.607,
+            "last_price": 0.615,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1751,7 +1751,7 @@
             "timeframe": "1h",
             "support": 85.72,
             "resistance": 89.1,
-            "last_price": 85.47,
+            "last_price": 85.43,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1760,7 +1760,7 @@
             "timeframe": "1h",
             "support": 0.5149,
             "resistance": 0.5812,
-            "last_price": 0.5124,
+            "last_price": 0.515,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1769,7 +1769,7 @@
             "timeframe": "2h",
             "support": 0.10222,
             "resistance": 0.12299,
-            "last_price": 0.1014,
+            "last_price": 0.10194,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1778,7 +1778,7 @@
             "timeframe": "1h",
             "support": 0.2987,
             "resistance": 0.3483,
-            "last_price": 0.2989,
+            "last_price": 0.3007,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1787,7 +1787,7 @@
             "timeframe": "1h",
             "support": 0.6845,
             "resistance": 0.7595,
-            "last_price": 0.6679,
+            "last_price": 0.6753,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1796,7 +1796,7 @@
             "timeframe": "1h",
             "support": 50.37,
             "resistance": 58.55,
-            "last_price": 50.06,
+            "last_price": 50.34,
             "armed": true,
             "created_at": "2027-01-02 15:00:00"
         },
@@ -1805,7 +1805,7 @@
             "timeframe": "2h",
             "support": 0.0984,
             "resistance": 0.1353,
-            "last_price": 0.0974,
+            "last_price": 0.0984,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1814,7 +1814,7 @@
             "timeframe": "30m",
             "support": 0.00858,
             "resistance": 0.00938,
-            "last_price": 0.00856,
+            "last_price": 0.00853,
             "armed": true,
             "created_at": "2027-01-02 15:30:00"
         },
@@ -1841,7 +1841,7 @@
             "timeframe": "15m",
             "support": 205.58,
             "resistance": 219.59,
-            "last_price": 205.6,
+            "last_price": 205.73,
             "armed": true,
             "created_at": "2027-01-02 16:15:00"
         },
@@ -1850,7 +1850,7 @@
             "timeframe": "30m",
             "support": 24.71,
             "resistance": 29.28,
-            "last_price": 24.64,
+            "last_price": 24.63,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1859,7 +1859,7 @@
             "timeframe": "2h",
             "support": 10.33,
             "resistance": 12.72,
-            "last_price": 10.25,
+            "last_price": 10.28,
             "armed": true,
             "created_at": "2027-01-02 14:00:00"
         },
@@ -1868,7 +1868,7 @@
             "timeframe": "1h",
             "support": 1.296,
             "resistance": 1.444,
-            "last_price": 1.291,
+            "last_price": 1.314,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1877,7 +1877,7 @@
             "timeframe": "30m",
             "support": 0.2606,
             "resistance": 0.3222,
-            "last_price": 0.2622,
+            "last_price": 0.2642,
             "armed": true,
             "created_at": "2027-01-02 16:30:00"
         },
@@ -1886,7 +1886,7 @@
             "timeframe": "1h",
             "support": 0.2606,
             "resistance": 0.3222,
-            "last_price": 0.2622,
+            "last_price": 0.2642,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1895,7 +1895,7 @@
             "timeframe": "1h",
             "support": 0.003234,
             "resistance": 0.0036,
-            "last_price": 0.003223,
+            "last_price": 0.003246,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1904,7 +1904,7 @@
             "timeframe": "1h",
             "support": 80.91,
             "resistance": 84.33,
-            "last_price": 80.61,
+            "last_price": 80.72,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1913,7 +1913,7 @@
             "timeframe": "1h",
             "support": 1.347e-05,
             "resistance": 1.537e-05,
-            "last_price": 1.343e-05,
+            "last_price": 1.351e-05,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1922,7 +1922,7 @@
             "timeframe": "1h",
             "support": 0.02719,
             "resistance": 0.02959,
-            "last_price": 0.02711,
+            "last_price": 0.02742,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1931,7 +1931,7 @@
             "timeframe": "1h",
             "support": 0.02124,
             "resistance": 0.04553,
-            "last_price": 0.02079,
+            "last_price": 0.02093,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1940,7 +1940,7 @@
             "timeframe": "1h",
             "support": 16.57,
             "resistance": 18.81,
-            "last_price": 16.51,
+            "last_price": 16.67,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1949,7 +1949,7 @@
             "timeframe": "15m",
             "support": 25.218,
             "resistance": 26.32,
-            "last_price": 25.191,
+            "last_price": 25.231,
             "armed": true,
             "created_at": "2027-01-02 16:45:00"
         },
@@ -1958,7 +1958,7 @@
             "timeframe": "30m",
             "support": 25.218,
             "resistance": 27.669,
-            "last_price": 25.191,
+            "last_price": 25.231,
             "armed": true,
             "created_at": "2027-01-02 16:30:00"
         },
@@ -1967,7 +1967,7 @@
             "timeframe": "1h",
             "support": 25.218,
             "resistance": 27.248,
-            "last_price": 25.191,
+            "last_price": 25.231,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1976,7 +1976,7 @@
             "timeframe": "1h",
             "support": 0.10924,
             "resistance": 0.20127,
-            "last_price": 0.10492,
+            "last_price": 0.10603,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
         },
@@ -1985,9 +1985,45 @@
             "timeframe": "1h",
             "support": 0.76,
             "resistance": 0.869,
-            "last_price": 0.751,
+            "last_price": 0.763,
             "armed": true,
             "created_at": "2027-01-02 16:00:00"
+        },
+        "XRP/USDT:USDT|1h|2027-01-02 16:00:00|BOS_DOWN": {
+            "symbol": "XRP/USDT:USDT",
+            "timeframe": "1h",
+            "support": 0.7136,
+            "resistance": 0.7772,
+            "last_price": 0.7141,
+            "armed": true,
+            "created_at": "2027-01-02 16:00:00"
+        },
+        "SKHY/USDT:USDT|1h|2027-01-02 16:00:00|BOS_DOWN": {
+            "symbol": "SKHY/USDT:USDT",
+            "timeframe": "1h",
+            "support": 111.52,
+            "resistance": 128.32,
+            "last_price": 112.11,
+            "armed": true,
+            "created_at": "2027-01-02 16:00:00"
+        },
+        "BTW/USDT:USDT|1h|2027-01-02 16:00:00|BOS_DOWN": {
+            "symbol": "BTW/USDT:USDT",
+            "timeframe": "1h",
+            "support": 0.24059,
+            "resistance": 4.34146,
+            "last_price": 0.24023,
+            "armed": true,
+            "created_at": "2027-01-02 16:00:00"
+        },
+        "CCL/USDT:USDT|30m|2027-01-02 17:00:00|BOS_DOWN": {
+            "symbol": "CCL/USDT:USDT",
+            "timeframe": "30m",
+            "support": 27.686,
+            "resistance": 30.633,
+            "last_price": 27.664,
+            "armed": true,
+            "created_at": "2027-01-02 17:00:00"
         }
     }
 }
