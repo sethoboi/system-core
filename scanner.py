@@ -31,16 +31,18 @@ HIGH_VOLUME = 10_000_000
 MODERATE_VOLUME = 1_000_000
 
 SCAN_DELAY = 0.05
+SCAN_INTERVAL = 300
 
 
 # =====================================
-# OKX CONNECTION
+# BYBIT CONNECTION
 # =====================================
 
-exchange = ccxt.okx({
+exchange = ccxt.bybit({
     "enableRateLimit": True,
     "options": {
-        "defaultType": "swap"
+        "defaultType": "swap",
+        "defaultSubType": "linear"
     }
 })
 
@@ -233,7 +235,7 @@ def find_bos_up_events(df):
         if candle_low < lower_limit:
             retest_found = False
 
-        # Accept ONLY if price actually touches or crosses EMA200.
+        # Accept only if price touches or crosses EMA200.
         # Price must not be more than 0.5% below EMA200.
         elif lower_limit <= candle_low <= ema200:
             retest_found = True
@@ -593,7 +595,7 @@ def analyze_coin(symbol, timeframe, quote_volume=0):
 
 
 # =====================================
-# GET OKX USDT SWAP MARKETS
+# GET BYBIT USDT PERPETUAL MARKETS
 # =====================================
 
 def get_usdt_swap_symbols():
@@ -608,7 +610,12 @@ def get_usdt_swap_symbols():
             market.get("swap")
             and market.get("active", True)
             and market.get("quote") == "USDT"
+            and (
+                market.get("settle") == "USDT"
+                or market.get("linear")
+            )
         ):
+
             symbols.append(symbol)
 
     return sorted(set(symbols))
@@ -635,23 +642,26 @@ def get_market_volumes():
 
     except Exception as error:
 
-        print("Could not retrieve market volumes:", error)
+        print(
+            "Could not retrieve market volumes:",
+            error
+        )
 
     return volumes
 
 
 # =====================================
-# MAIN SCANNER
+# MAIN BYBIT SCANNER
 # =====================================
 
 def run_scanner():
 
-    print("\nSTARTING OKX AI SMC SCANNER\n")
+    print("\nSTARTING BYBIT AI SMC SCANNER\n")
 
     symbols = get_usdt_swap_symbols()
     volumes = get_market_volumes()
 
-    print(f"USDT swap markets found: {len(symbols)}")
+    print(f"USDT perpetual markets found: {len(symbols)}")
 
     successful = 0
     failed = 0
@@ -707,7 +717,7 @@ def run_scanner():
 
             time.sleep(SCAN_DELAY)
 
-    print("\nSCAN COMPLETED")
+    print("\nBYBIT SCAN COMPLETED")
     print(f"Markets: {len(symbols)}")
     print(f"Successful analyses: {successful}")
     print(f"Failed analyses: {failed}")
@@ -716,12 +726,24 @@ def run_scanner():
     print("\nSCANNER FINISHED\n")
 
 
+# =====================================
+# CONTINUOUS BACKGROUND WORKER
+# =====================================
+
 if __name__ == "__main__":
 
-    try:
-        run_scanner()
+    while True:
 
-    except Exception:
+        try:
+            run_scanner()
 
-        print("FATAL SCANNER ERROR")
-        traceback.print_exc()
+        except Exception:
+
+            print("FATAL SCANNER ERROR")
+            traceback.print_exc()
+
+        print(
+            f"Next scan starts in {SCAN_INTERVAL} seconds."
+        )
+
+        time.sleep(SCAN_INTERVAL)
