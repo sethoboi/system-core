@@ -97,10 +97,14 @@ def create_chart(df, symbol, signal):
 
     data = df.tail(70).copy()
 
-    data["date"] = pd.to_datetime(
-        data["timestamp"],
-        unit="ms"
-    )
+    # Support both Unix milliseconds and datetime timestamps.
+    if pd.api.types.is_numeric_dtype(data["timestamp"]):
+        data["date"] = pd.to_datetime(
+            data["timestamp"],
+            unit="ms"
+        )
+    else:
+        data["date"] = pd.to_datetime(data["timestamp"])
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
@@ -123,7 +127,7 @@ def create_chart(df, symbol, signal):
 
         if body_height == 0:
             body_height = max(
-                candle["close"] * 0.0001,
+                abs(candle["close"]) * 0.0001,
                 0.00000001
             )
 
@@ -191,7 +195,8 @@ def send_telegram_alert(
     df=None,
     event_id=None,
     activity="UNKNOWN",
-    quote_volume=0
+    quote_volume=0,
+    details=None
 ):
 
     if not BOT_TOKEN or not CHAT_ID:
@@ -205,7 +210,7 @@ def send_telegram_alert(
     if event_id is None:
 
         if df is not None and "timestamp" in df.columns:
-            event_id = str(int(df["timestamp"].iloc[-1]))
+            event_id = str(df["timestamp"].iloc[-1])
         else:
             event_id = str(price)
 
@@ -227,8 +232,18 @@ def send_telegram_alert(
         f"Price: {price}\n"
         f"Timeframe: {timeframe}\n"
         f"Market Activity: {activity}\n"
-        f"24H Quote Volume: ${quote_volume:,.2f}\n\n"
-        f"Event time: {event_id}\n\n"
+        f"24H Quote Volume: ${quote_volume:,.2f}\n"
+    )
+
+    if details:
+
+        for key, value in details.items():
+
+            if key not in ("index", "signal"):
+                message += f"{key.replace('_', ' ').title()}: {value}\n"
+
+    message += (
+        f"\nEvent time: {event_id}\n\n"
         f"Check the chart for analysis."
     )
 
@@ -247,7 +262,7 @@ def send_telegram_alert(
                 url,
                 data={
                     "chat_id": CHAT_ID,
-                    "caption": message
+                    "caption": message[:1024]
                 },
                 files={
                     "photo": (
