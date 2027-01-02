@@ -964,5 +964,11 @@
     ],
     "TZA/USDT:USDT|BOS UP|30m": [
         "2027-01-02 15:30:00"
+    ],
+    "FOGO/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 16:00:00"
+    ],
+    "CVXSTOCK/USDT:USDT|SPECIAL BOS UP|30m": [
+        "2027-01-02 16:00:00"
     ]
 }
