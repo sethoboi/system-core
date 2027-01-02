@@ -937,5 +937,20 @@
     ],
     "BWET/USDT:USDT|BOS UP|15m": [
         "2027-01-02 14:30:00"
+    ],
+    "SQQQ/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 14:30:00"
+    ],
+    "UVXY/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 15:00:00"
+    ],
+    "SKDD/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 14:30:00"
+    ],
+    "BWET/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 14:30:00"
+    ],
+    "VLO/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 15:00:00"
     ]
 }
