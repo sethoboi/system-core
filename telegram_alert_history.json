@@ -928,5 +928,11 @@
     ],
     "ARX/USDT:USDT|BOS UP|30m": [
         "2027-01-02 13:00:00"
+    ],
+    "ARX/USDT:USDT|BOS UP|1h": [
+        "2027-01-02 13:00:00"
+    ],
+    "CVXSTOCK/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 14:00:00"
     ]
 }
