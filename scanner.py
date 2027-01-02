@@ -1,6 +1,8 @@
 
 import time
+import json
 import traceback
+from pathlib import Path
 
 import ccxt
 import pandas as pd
@@ -21,6 +23,8 @@ TIMEFRAMES = {
     "BULLISH RSI DIVERGENCE": ["15m", "30m", "1h"],
 }
 
+SCAN_TIMEFRAMES = ["15m", "30m", "1h", "2h"]
+
 CANDLE_LIMIT = 500
 SWING_LENGTH = 5
 
@@ -31,20 +35,56 @@ HIGH_VOLUME = 10_000_000
 MODERATE_VOLUME = 1_000_000
 
 SCAN_DELAY = 0.05
-SCAN_INTERVAL = 300
+
+STATE_FILE = Path("scanner_state.json")
+PRODUCT_TYPE = "USDT-FUTURES"
 
 
 # =====================================
-# BYBIT CONNECTION
+# BITGET CONNECTION
 # =====================================
 
-exchange = ccxt.bybit({
+exchange = ccxt.bitget({
     "enableRateLimit": True,
+    "timeout": 30000,
     "options": {
         "defaultType": "swap",
-        "defaultSubType": "linear"
+        "defaultSubType": "linear",
     }
 })
+
+
+# =====================================
+# PERSISTENT SCANNER STATE
+# =====================================
+
+def load_state():
+
+    if not STATE_FILE.exists():
+        return {"pending_choch": {}}
+
+    try:
+        with open(STATE_FILE, "r") as file:
+            state = json.load(file)
+
+        if "pending_choch" not in state:
+            state["pending_choch"] = {}
+
+        return state
+
+    except Exception as error:
+        print("Could not load scanner state:", error)
+        return {"pending_choch": {}}
+
+
+def save_state(state):
+
+    temporary_file = STATE_FILE.with_suffix(".tmp")
+
+    with open(temporary_file, "w") as file:
+        json.dump(state, file, indent=2)
+
+    temporary_file.replace(STATE_FILE)
 
 
 # =====================================
@@ -71,7 +111,8 @@ def prepare_data(symbol, timeframe):
     candles = exchange.fetch_ohlcv(
         symbol,
         timeframe=timeframe,
-        limit=CANDLE_LIMIT
+        limit=CANDLE_LIMIT,
+        params={"productType": PRODUCT_TYPE}
     )
 
     if not candles or len(candles) < 220:
@@ -231,12 +272,9 @@ def find_bos_up_events(df):
             ema200 * (1 - EMA200_RETEST_TOLERANCE)
         )
 
-        # Cancel retest if price drops too far below EMA200.
         if candle_low < lower_limit:
             retest_found = False
 
-        # Accept only if price touches or crosses EMA200.
-        # Price must not be more than 0.5% below EMA200.
         elif lower_limit <= candle_low <= ema200:
             retest_found = True
 
@@ -302,6 +340,8 @@ def find_special_bos_up_events(df, bullish_events):
 
 # =====================================
 # BOS DOWN
+# Track highest resistance too.
+# No standalone BOS DOWN alert.
 # =====================================
 
 def find_bos_down_events(df):
@@ -313,21 +353,37 @@ def find_bos_down_events(df):
     if cross_index is None:
         return events
 
-    _, swing_lows = confirmed_swings(df)
+    swing_highs, swing_lows = confirmed_swings(df)
 
     lowest_support = None
+    highest_resistance = None
     retest_found = False
 
     for i in range(cross_index + 1, len(df)):
 
         candle = df.iloc[i]
 
-        newly_confirmed = [
+        newly_confirmed_lows = [
             swing for swing in swing_lows
             if swing + SWING_LENGTH == i
         ]
 
-        for swing in newly_confirmed:
+        newly_confirmed_highs = [
+            swing for swing in swing_highs
+            if swing + SWING_LENGTH == i
+        ]
+
+        for swing in newly_confirmed_highs:
+
+            level = float(df.iloc[swing]["high"])
+
+            if (
+                highest_resistance is None
+                or level > highest_resistance
+            ):
+                highest_resistance = level
+
+        for swing in newly_confirmed_lows:
 
             level = float(df.iloc[swing]["low"])
 
@@ -364,11 +420,27 @@ def find_bos_down_events(df):
             and float(candle["EMA50"]) < float(candle["EMA200"])
         ):
 
-            events.append({
-                "index": i,
-                "signal": "BOS DOWN",
-                "support": lowest_support
-            })
+            # Fallback if no confirmed swing high was found.
+            resistance = highest_resistance
+
+            if resistance is None:
+                previous_highs = [
+                    float(df.iloc[s]["high"])
+                    for s in swing_highs
+                    if cross_index < s < i
+                ]
+
+                if previous_highs:
+                    resistance = max(previous_highs)
+
+            if resistance is not None:
+
+                events.append({
+                    "index": i,
+                    "signal": "BOS DOWN",
+                    "support": lowest_support,
+                    "resistance": resistance
+                })
 
             retest_found = False
 
@@ -377,6 +449,7 @@ def find_bos_down_events(df):
 
 # =====================================
 # BULLISH RSI DIVERGENCE
+# Original sequence retained.
 # =====================================
 
 def find_bullish_divergence_events(df):
@@ -538,11 +611,12 @@ def analyze_coin(symbol, timeframe, quote_volume=0):
     df = prepare_data(symbol, timeframe)
 
     if df is None:
-        return []
+        return [], [], None
 
     activity = get_activity(quote_volume)
 
     signals = []
+    bos_down_events = []
 
     if timeframe in TIMEFRAMES["BOS UP"]:
 
@@ -558,7 +632,7 @@ def analyze_coin(symbol, timeframe, quote_volume=0):
 
     if timeframe in TIMEFRAMES["BOS DOWN"]:
 
-        signals.extend(find_bos_down_events(df))
+        bos_down_events = find_bos_down_events(df)
 
     if timeframe in TIMEFRAMES["BULLISH RSI DIVERGENCE"]:
 
@@ -591,11 +665,30 @@ def analyze_coin(symbol, timeframe, quote_volume=0):
             "quote_volume": quote_volume
         })
 
-    return alerts
+    # BOS DOWN is stored internally, not sent as an alert.
+    new_bos_down = []
+
+    for event in bos_down_events:
+
+        if event["index"] == latest_index:
+
+            new_bos_down.append({
+                "symbol": symbol,
+                "timeframe": timeframe,
+                "resistance": float(event["resistance"]),
+                "support": float(event["support"]),
+                "timestamp": int(latest["timestamp"]),
+                "event_id": (
+                    f"{symbol}|{timeframe}|BOS DOWN|"
+                    f"{int(latest['timestamp'])}"
+                )
+            })
+
+    return alerts, new_bos_down, df
 
 
 # =====================================
-# GET BYBIT USDT PERPETUAL MARKETS
+# GET BITGET CRYPTO USDT PERPETUALS
 # =====================================
 
 def get_usdt_swap_symbols():
@@ -606,14 +699,34 @@ def get_usdt_swap_symbols():
 
     for symbol, market in markets.items():
 
-        if (
-            market.get("swap")
-            and market.get("active", True)
-            and market.get("quote") == "USDT"
-            and (
-                market.get("settle") == "USDT"
-                or market.get("linear")
+        info = market.get("info") or {}
+
+        symbol_type = str(
+            info.get("symbolType", "")
+        ).lower()
+
+        is_crypto = (
+            not market.get("stock", False)
+            and symbol_type not in (
+                "stock",
+                "metal",
+                "commodity"
             )
+        )
+
+        is_usdt_perpetual = (
+            market.get("swap") is True
+            and market.get("quote") == "USDT"
+            and market.get("settle") == "USDT"
+            and market.get("linear") is True
+        )
+
+        is_active = market.get("active", True) is not False
+
+        if (
+            is_crypto
+            and is_usdt_perpetual
+            and is_active
         ):
 
             symbols.append(symbol)
@@ -631,7 +744,9 @@ def get_market_volumes():
 
     try:
 
-        tickers = exchange.fetch_tickers()
+        tickers = exchange.fetch_tickers(
+            params={"productType": PRODUCT_TYPE}
+        )
 
         for symbol, ticker in tickers.items():
 
@@ -651,31 +766,104 @@ def get_market_volumes():
 
 
 # =====================================
-# MAIN BYBIT SCANNER
+# MONITOR BOS DOWN RESISTANCE
+# =====================================
+
+def monitor_pending_choch(state, symbol, timeframe, df, activity, quote_volume):
+
+    key = f"{symbol}|{timeframe}"
+
+    pending = state["pending_choch"].get(key)
+
+    if not pending:
+        return 0
+
+    resistance = float(pending["resistance"])
+
+    try:
+
+        ticker = exchange.fetch_ticker(
+            symbol,
+            params={"productType": PRODUCT_TYPE}
+        )
+
+        current_price = ticker.get("last")
+
+        if current_price is None:
+            return 0
+
+        current_price = float(current_price)
+
+        if current_price <= resistance:
+            return 0
+
+        event_id = (
+            f"{symbol}|{timeframe}|CHOCH UP|"
+            f"{pending['event_id']}|{int(time.time())}"
+        )
+
+        print(
+            f"CHOCH UP BREAKOUT: {symbol} | "
+            f"{timeframe} | Price: {current_price} | "
+            f"Resistance: {resistance}"
+        )
+
+        sent = send_telegram_alert(
+            symbol=symbol,
+            signal="CHOCH UP",
+            price=current_price,
+            timeframe=timeframe.upper(),
+            df=df,
+            event_id=event_id,
+            activity=activity,
+            quote_volume=quote_volume
+        )
+
+        if sent:
+            del state["pending_choch"][key]
+            save_state(state)
+            return 1
+
+    except Exception as error:
+
+        print(
+            f"CHOCH monitoring error: {symbol} | "
+            f"{timeframe} | {error}"
+        )
+
+    return 0
+
+
+# =====================================
+# MAIN BITGET SCANNER
 # =====================================
 
 def run_scanner():
 
-    print("\nSTARTING BYBIT AI SMC SCANNER\n")
+    print("\nSTARTING BITGET AI SMC SCANNER\n")
+
+    state = load_state()
 
     symbols = get_usdt_swap_symbols()
     volumes = get_market_volumes()
 
-    print(f"USDT perpetual markets found: {len(symbols)}")
+    print(f"Crypto USDT perpetual markets found: {len(symbols)}")
 
     successful = 0
     failed = 0
     alerts_sent = 0
+    pending_added = 0
 
     for symbol in symbols:
 
         quote_volume = volumes.get(symbol, 0)
+        activity = get_activity(quote_volume)
 
-        for timeframe in ["15m", "30m", "1h", "2h"]:
+        for timeframe in SCAN_TIMEFRAMES:
 
             try:
 
-                alerts = analyze_coin(
+                alerts, bos_down_events, df = analyze_coin(
                     symbol,
                     timeframe,
                     quote_volume
@@ -683,6 +871,42 @@ def run_scanner():
 
                 successful += 1
 
+                # Save new BOS DOWN resistance levels.
+                for setup in bos_down_events:
+
+                    key = f"{symbol}|{timeframe}"
+
+                    existing = state["pending_choch"].get(key)
+
+                    if (
+                        existing is None
+                        or existing.get("event_id") != setup["event_id"]
+                    ):
+
+                        state["pending_choch"][key] = setup
+                        pending_added += 1
+
+                        print(
+                            f"TRACKING BOS DOWN: {symbol} | "
+                            f"{timeframe} | "
+                            f"Resistance: {setup['resistance']}"
+                        )
+
+                        save_state(state)
+
+                # Monitor previously stored resistance levels.
+                if df is not None:
+
+                    alerts_sent += monitor_pending_choch(
+                        state,
+                        symbol,
+                        timeframe,
+                        df,
+                        activity,
+                        quote_volume
+                    )
+
+                # Send normal alerts.
                 for alert in alerts:
 
                     print(
@@ -717,33 +941,30 @@ def run_scanner():
 
             time.sleep(SCAN_DELAY)
 
-    print("\nBYBIT SCAN COMPLETED")
+    save_state(state)
+
+    print("\nBITGET SCAN COMPLETED")
     print(f"Markets: {len(symbols)}")
     print(f"Successful analyses: {successful}")
     print(f"Failed analyses: {failed}")
+    print(f"New BOS DOWN setups tracked: {pending_added}")
+    print(f"Pending CHOCH setups: {len(state['pending_choch'])}")
     print(f"Telegram alerts sent: {alerts_sent}")
 
     print("\nSCANNER FINISHED\n")
 
 
 # =====================================
-# CONTINUOUS BACKGROUND WORKER
+# RUN ONCE FOR GITHUB ACTIONS
 # =====================================
 
 if __name__ == "__main__":
 
-    while True:
+    try:
+        run_scanner()
 
-        try:
-            run_scanner()
+    except Exception:
 
-        except Exception:
-
-            print("FATAL SCANNER ERROR")
-            traceback.print_exc()
-
-        print(
-            f"Next scan starts in {SCAN_INTERVAL} seconds."
-        )
-
-        time.sleep(SCAN_INTERVAL)
+        print("FATAL SCANNER ERROR")
+        traceback.print_exc()
+        raise
