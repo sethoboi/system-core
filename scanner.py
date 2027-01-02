@@ -31,10 +31,9 @@ EMA200_RETEST_TOLERANCE = 0.005
 DIVERGENCE_FIRST_BREAK_LIMIT = 0.015
 
 SCAN_DELAY = 0.05
+PRODUCT_TYPE = "USDT-FUTURES"
 
 STATE_FILE = Path("scanner_state.json")
-
-PRODUCT_TYPE = "USDT-FUTURES"
 
 
 # =========================================================
@@ -56,50 +55,66 @@ exchange = ccxt.bitget({
 # =========================================================
 
 def load_state():
+
     if not STATE_FILE.exists():
         return {"pending_choch": {}}
 
     try:
-        with open(STATE_FILE, "r") as file:
+        with open(STATE_FILE, "r", encoding="utf-8") as file:
             state = json.load(file)
 
-        if "pending_choch" not in state:
-            state["pending_choch"] = {}
+        if not isinstance(state, dict):
+            raise ValueError("Invalid state format")
+
+        state.setdefault("pending_choch", {})
 
         return state
 
-    except Exception:
-        print("Could not read scanner state. Starting new state.")
+    except Exception as error:
+        print("State loading error:", error)
         return {"pending_choch": {}}
 
 
 def save_state(state):
+
     temporary_file = STATE_FILE.with_suffix(".tmp")
 
-    with open(temporary_file, "w") as file:
+    with open(temporary_file, "w", encoding="utf-8") as file:
         json.dump(state, file, indent=4)
 
     temporary_file.replace(STATE_FILE)
 
 
 # =========================================================
-# MARKET FILTER
+# CRYPTO USDT PERPETUAL MARKET FILTER
 # =========================================================
 
 def get_usdt_perpetual_symbols():
+
     print("Loading Bitget markets...")
 
     markets = exchange.load_markets(reload=True)
 
     symbols = []
 
+    excluded_categories = {
+        "stock",
+        "stocks",
+        "forex",
+        "commodity",
+        "commodities",
+        "metal",
+        "metals",
+        "index",
+    }
+
     for symbol, market in markets.items():
 
         try:
+
             if market.get("active") is False:
                 continue
 
-            # Only perpetual swap contracts.
             if market.get("swap") is not True:
                 continue
 
@@ -107,6 +122,9 @@ def get_usdt_perpetual_symbols():
                 continue
 
             if market.get("spot") is True:
+                continue
+
+            if market.get("contract") is not True:
                 continue
 
             if market.get("linear") is not True:
@@ -118,38 +136,34 @@ def get_usdt_perpetual_symbols():
             if market.get("settle") != "USDT":
                 continue
 
-            if market.get("contract") is not True:
-                continue
-
             if market.get("expiry") is not None:
                 continue
 
             info = market.get("info") or {}
 
-            # Exclude explicitly identified non-crypto instruments.
-            excluded_values = {
-                "stock",
-                "stocks",
-                "forex",
-                "commodity",
-                "commodities",
-                "metal",
-                "metals",
-                "index",
-            }
+            # Exclude instruments explicitly identified
+            # as non-crypto by the exchange.
+            excluded = False
 
             for key in (
                 "symbolType",
                 "assetType",
                 "instrumentType",
                 "category",
+                "underlyingType",
             ):
+
                 value = str(info.get(key, "")).lower()
 
-                if value in excluded_values:
-                    raise ValueError("Non-crypto instrument")
+                if value in excluded_categories:
+                    excluded = True
+                    break
 
-            # If Bitget supplies a product type, require USDT futures.
+            if excluded:
+                continue
+
+            # Require the Bitget USDT futures product
+            # whenever the metadata provides this field.
             product_type = info.get("productType")
 
             if product_type:
@@ -157,9 +171,6 @@ def get_usdt_perpetual_symbols():
                     continue
 
             symbols.append(symbol)
-
-        except ValueError:
-            continue
 
         except Exception:
             continue
@@ -172,7 +183,7 @@ def get_usdt_perpetual_symbols():
 
 
 # =========================================================
-# MARKET DATA
+# CANDLE DATA
 # =========================================================
 
 def prepare_data(symbol, timeframe):
@@ -180,7 +191,8 @@ def prepare_data(symbol, timeframe):
     candles = exchange.fetch_ohlcv(
         symbol,
         timeframe=timeframe,
-        limit=CANDLE_LIMIT
+        limit=CANDLE_LIMIT,
+        params={"productType": PRODUCT_TYPE}
     )
 
     if not candles or len(candles) < 220:
@@ -203,7 +215,8 @@ def prepare_data(symbol, timeframe):
         unit="ms"
     )
 
-    # Exclude the currently forming candle.
+    # Exclude the currently forming candle for
+    # candle-based strategy calculations.
     df = df.iloc[:-1].copy()
 
     if len(df) < 220:
@@ -220,7 +233,7 @@ def prepare_data(symbol, timeframe):
 
 
 # =========================================================
-# SWING DETECTION
+# CONFIRMED SWINGS
 # =========================================================
 
 def confirmed_swings(df):
@@ -242,13 +255,21 @@ def confirmed_swings(df):
         ]
 
         if df["high"].iloc[i] == high_range.max():
-            highs.append((i, float(df["high"].iloc[i])))
+            highs.append(
+                (i, float(df["high"].iloc[i]))
+            )
 
         if df["low"].iloc[i] == low_range.min():
-            lows.append((i, float(df["low"].iloc[i])))
+            lows.append(
+                (i, float(df["low"].iloc[i]))
+            )
 
     return highs, lows
 
+
+# =========================================================
+# EMA CROSSOVER
+# =========================================================
 
 def latest_cross(df):
 
@@ -293,17 +314,15 @@ def find_bos_up_events(df):
     highs, _ = confirmed_swings(df)
 
     resistance_points = [
-        (i, price)
-        for i, price in highs
-        if i > cross_index
+        price
+        for index, price in highs
+        if index > cross_index
     ]
 
     if not resistance_points:
         return events
 
-    resistance = max(
-        price for _, price in resistance_points
-    )
+    resistance = max(resistance_points)
 
     retest_found = False
 
@@ -313,7 +332,10 @@ def find_bos_up_events(df):
 
         ema200 = float(row["EMA200"])
 
-        if abs(float(row["low"]) - ema200) / ema200 <= EMA200_RETEST_TOLERANCE:
+        if (
+            abs(float(row["low"]) - ema200) / ema200
+            <= EMA200_RETEST_TOLERANCE
+        ):
             retest_found = True
 
         if (
@@ -348,6 +370,7 @@ def find_special_bos_up_events(df):
         return events
 
     bos = bos_events[-1]
+
     resistance = bos["resistance"]
     bos_index = bos["index"]
 
@@ -375,7 +398,8 @@ def find_special_bos_up_events(df):
 
 
 # =========================================================
-# BOS DOWN SETUP
+# BOS DOWN
+# BOS DOWN IS SAVED, NOT SENT AS AN ALERT.
 # =========================================================
 
 def find_bos_down_events(df):
@@ -387,32 +411,25 @@ def find_bos_down_events(df):
     if trend != "BEARISH" or cross_index < 0:
         return events
 
-    _, lows = confirmed_swings(df)
+    highs, lows = confirmed_swings(df)
 
     support_points = [
-        (i, price)
-        for i, price in lows
-        if i > cross_index
+        price
+        for index, price in lows
+        if index > cross_index
     ]
 
-    resistance_points, _ = confirmed_swings(df)
-
     resistance_points = [
-        (i, price)
-        for i, price in resistance_points
-        if i > cross_index
+        price
+        for index, price in highs
+        if index > cross_index
     ]
 
     if not support_points or not resistance_points:
         return events
 
-    support = min(
-        price for _, price in support_points
-    )
-
-    resistance = max(
-        price for _, price in resistance_points
-    )
+    support = min(support_points)
+    resistance = max(resistance_points)
 
     retest_found = False
 
@@ -422,7 +439,10 @@ def find_bos_down_events(df):
 
         ema200 = float(row["EMA200"])
 
-        if abs(float(row["high"]) - ema200) / ema200 <= EMA200_RETEST_TOLERANCE:
+        if (
+            abs(float(row["high"]) - ema200) / ema200
+            <= EMA200_RETEST_TOLERANCE
+        ):
             retest_found = True
 
         if (
@@ -456,44 +476,46 @@ def find_bullish_divergence_events(df):
     if trend != "BEARISH" or cross_index < 0:
         return events
 
-    highs, lows = confirmed_swings(df)
+    _, lows = confirmed_swings(df)
 
     if len(lows) < 2:
         return events
 
     first_setup = None
 
-    for i, first_support in lows:
+    # First BOS DOWN: small break below previous support.
+    for i, first_low in lows:
 
         if i <= cross_index:
             continue
 
-        close = float(df["close"].iloc[i])
-
-        if close < first_support:
-            break
-
-        # First BOS DOWN must be a slight break,
-        # no more than 1.5% below the prior support.
-        prior_lows = [
-            price for index, price in lows
+        previous_lows = [
+            price
+            for index, price in lows
             if index < i
         ]
 
-        if not prior_lows:
+        if not previous_lows:
             continue
 
-        prior_support = prior_lows[-1]
+        previous_support = previous_lows[-1]
+
+        first_close = float(df["close"].iloc[i])
 
         if (
-            first_support < prior_support
-            and (prior_support - first_support) / prior_support
-            <= DIVERGENCE_FIRST_BREAK_LIMIT
+            first_close < previous_support
+            and first_close >= (
+                previous_support *
+                (1 - DIVERGENCE_FIRST_BREAK_LIMIT)
+            )
         ):
+
             first_setup = {
                 "index": i,
-                "support": first_support,
+                "price": first_low,
+                "rsi": float(df["RSI14"].iloc[i]),
             }
+
             break
 
     if first_setup is None:
@@ -501,6 +523,7 @@ def find_bullish_divergence_events(df):
 
     first_index = first_setup["index"]
 
+    # Wait for price to touch EMA50.
     pullback_index = None
 
     for i in range(first_index + 1, len(df)):
@@ -509,46 +532,47 @@ def find_bullish_divergence_events(df):
 
         if (
             float(row["high"]) >= float(row["EMA50"])
-            and float(row["EMA50"]) > first_setup["support"]
+            and float(row["EMA50"]) > first_setup["price"]
         ):
+
             pullback_index = i
             break
 
     if pullback_index is None:
         return events
 
-    second_lows = [
+    # Find support established after the EMA50 pullback.
+    post_pullback_lows = [
         (i, price)
         for i, price in lows
         if i > pullback_index
     ]
 
-    if not second_lows:
+    if not post_pullback_lows:
         return events
 
-    first_rsi = float(
-        df["RSI14"].iloc[first_index]
+    pullback_support = min(
+        price for _, price in post_pullback_lows
     )
 
-    first_price = float(
-        df["low"].iloc[first_index]
-    )
+    # Look for the final breakdown below that support.
+    for second_index, second_price in post_pullback_lows:
 
-    for second_index, second_price in second_lows:
+        if second_index != len(df) - 1:
+            continue
 
         second_rsi = float(
             df["RSI14"].iloc[second_index]
         )
 
-        pullback_support = min(
-            float(df["low"].iloc[pullback_index:second_index + 1].min()),
-            float(df["low"].iloc[second_index])
+        second_close = float(
+            df["close"].iloc[second_index]
         )
 
         if (
-            second_price < first_price
-            and second_rsi > first_rsi
-            and float(df["close"].iloc[second_index]) < pullback_support
+            second_price < first_setup["price"]
+            and second_rsi > first_setup["rsi"]
+            and second_close < pullback_support
             and float(df["EMA50"].iloc[second_index])
             < float(df["EMA200"].iloc[second_index])
         ):
@@ -556,9 +580,9 @@ def find_bullish_divergence_events(df):
             events.append({
                 "index": second_index,
                 "signal": "BULLISH RSI DIVERGENCE",
-                "first_price_low": first_price,
+                "first_price_low": first_setup["price"],
                 "second_price_low": second_price,
-                "first_rsi": first_rsi,
+                "first_rsi": first_setup["rsi"],
                 "second_rsi": second_rsi,
             })
 
@@ -568,21 +592,25 @@ def find_bullish_divergence_events(df):
 
 
 # =========================================================
-# ALERT SENDER
+# TELEGRAM ALERT SENDER
 # =========================================================
 
 def send_signal(symbol, timeframe, signal, df, details):
 
-    print(
-        f"ALERT: {signal} | {symbol} | {timeframe}"
-    )
+    price = float(df["close"].iloc[-1])
+
+    event_timestamp = df["timestamp"].iloc[-1]
 
     send_telegram_alert(
-        symbol,
-        timeframe,
-        signal,
-        df,
-        details
+        symbol=symbol,
+        signal=signal,
+        price=price,
+        timeframe=timeframe,
+        df=df,
+        event_id=str(event_timestamp),
+        activity="UNKNOWN",
+        quote_volume=0,
+        details=details
     )
 
 
@@ -595,7 +623,7 @@ def analyze_coin(symbol, timeframe):
     df = prepare_data(symbol, timeframe)
 
     if df is None:
-        return [], []
+        return [], [], None
 
     latest_index = len(df) - 1
 
@@ -612,20 +640,18 @@ def analyze_coin(symbol, timeframe):
 
         for event in function(df):
 
-            if event["index"] != latest_index:
-                continue
+            if event["index"] == latest_index:
 
-            alerts.append({
-                "signal": event["signal"],
-                "details": event,
-            })
+                alerts.append({
+                    "signal": event["signal"],
+                    "details": event,
+                })
 
     for event in find_bos_down_events(df):
 
-        if event["index"] != latest_index:
-            continue
+        if event["index"] == latest_index:
 
-        bos_down_setups.append(event)
+            bos_down_setups.append(event)
 
     return alerts, bos_down_setups, df
 
@@ -664,13 +690,11 @@ def monitor_pending_choch(state):
                 setup.get("last_price", current_price)
             )
 
-            # Arm the setup only after price is at or below
-            # the associated resistance.
+            # Arm the setup when price is at/below resistance.
             if current_price <= resistance:
                 setup["armed"] = True
 
-            # Intrabar breakout: previous price at/below
-            # resistance, current price above resistance.
+            # Intrabar breakout above the saved resistance.
             if (
                 setup.get("armed", False)
                 and previous_price <= resistance
@@ -699,7 +723,9 @@ def monitor_pending_choch(state):
                     save_state(state)
 
                     print(
-                        f"CHOCH UP sent: {symbol} {timeframe}"
+                        "CHOCH UP sent:",
+                        symbol,
+                        timeframe
                     )
 
                     continue
@@ -716,7 +742,7 @@ def monitor_pending_choch(state):
 
 
 # =========================================================
-# SCANNER
+# MAIN SCANNER
 # =========================================================
 
 def run_scanner():
@@ -757,7 +783,8 @@ def run_scanner():
 
                 scanned += 1
 
-                # Send normal alerts.
+                # Send BOS UP, SPECIAL BOS UP,
+                # and BULLISH RSI DIVERGENCE.
                 for alert in alerts:
 
                     send_signal(
@@ -768,13 +795,12 @@ def run_scanner():
                         alert["details"]
                     )
 
-                # Save BOS DOWN setups without sending
-                # a standalone BOS DOWN Telegram alert.
+                # Save BOS DOWN without sending it.
                 for event in bos_down_setups:
 
                     setup_id = (
                         f"{symbol}|{timeframe}|"
-                        f"{event['index']}|BOS_DOWN"
+                        f"{df['timestamp'].iloc[-1]}|BOS_DOWN"
                     )
 
                     if setup_id not in state["pending_choch"]:
@@ -785,7 +811,8 @@ def run_scanner():
                         )
 
                         current_price = float(
-                            ticker.get("last") or df["close"].iloc[-1]
+                            ticker.get("last")
+                            or df["close"].iloc[-1]
                         )
 
                         resistance = float(
@@ -805,8 +832,11 @@ def run_scanner():
                         }
 
                         print(
-                            f"Saved BOS DOWN setup: {symbol} "
-                            f"{timeframe} | Resistance: {resistance}"
+                            "Saved BOS DOWN setup:",
+                            symbol,
+                            timeframe,
+                            "Resistance:",
+                            resistance
                         )
 
                         save_state(state)
@@ -823,7 +853,7 @@ def run_scanner():
 
                 continue
 
-    # Check saved BOS DOWN setups for CHOCH UP.
+    # Monitor previously saved BOS DOWN setups.
     monitor_pending_choch(state)
 
     save_state(state)
@@ -831,14 +861,17 @@ def run_scanner():
     print("=" * 55)
     print("SCAN COMPLETED")
     print("Eligible markets:", len(symbols))
-    print("Market/timeframe scans completed:", scanned)
+    print("Market/timeframe scans:", scanned)
     print("Errors:", errors)
-    print("Pending CHOCH setups:", len(state["pending_choch"]))
+    print(
+        "Pending CHOCH setups:",
+        len(state["pending_choch"])
+    )
     print("=" * 55)
 
 
 # =========================================================
-# RUN ONCE FOR GITHUB ACTIONS
+# GITHUB ACTIONS ENTRY POINT
 # =========================================================
 
 if __name__ == "__main__":
@@ -847,7 +880,6 @@ if __name__ == "__main__":
         run_scanner()
 
     except Exception:
-
         print("FATAL SCANNER ERROR")
         traceback.print_exc()
         raise
