@@ -970,5 +970,23 @@
     ],
     "CVXSTOCK/USDT:USDT|SPECIAL BOS UP|30m": [
         "2027-01-02 16:00:00"
+    ],
+    "GRASS/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 17:45:00"
+    ],
+    "GRASS/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 17:30:00"
+    ],
+    "GRASS/USDT:USDT|BOS UP|1h": [
+        "2027-01-02 17:00:00"
+    ],
+    "GRASS/USDT:USDT|BOS UP|2h": [
+        "2027-01-02 16:00:00"
+    ],
+    "JOBY/USDT:USDT|CHOCH UP|15m": [
+        "2027-01-02 17:45:00"
+    ],
+    "ICP/USDT:USDT|CHOCH UP|30m": [
+        "2027-01-02 17:30:00"
     ]
 }
