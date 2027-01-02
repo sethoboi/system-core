@@ -919,5 +919,14 @@
     ],
     "USDC/USDT:USDT|BOS UP|15m": [
         "2027-01-02 12:00:00"
+    ],
+    "OXY/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 13:15:00"
+    ],
+    "ARX/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 13:15:00"
+    ],
+    "ARX/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 13:00:00"
     ]
 }
