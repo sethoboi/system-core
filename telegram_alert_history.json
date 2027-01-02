@@ -907,5 +907,17 @@
     ],
     "TBT/USDT:USDT|BOS UP|15m": [
         "2027-01-02 11:30:00"
+    ],
+    "BP/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 11:30:00"
+    ],
+    "BP/USDT:USDT|BOS UP|1h": [
+        "2027-01-02 11:00:00"
+    ],
+    "TBT/USDT:USDT|BOS UP|2h": [
+        "2027-01-02 10:00:00"
+    ],
+    "USDC/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 12:00:00"
     ]
 }

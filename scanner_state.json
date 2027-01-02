@@ -5,7 +5,7 @@
             "timeframe": "2h",
             "support": 0.00517,
             "resistance": 0.00638,
-            "last_price": 0.00516,
+            "last_price": 0.00518,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -14,7 +14,7 @@
             "timeframe": "30m",
             "support": 132.22,
             "resistance": 136.21,
-            "last_price": 132.3,
+            "last_price": 132.29,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -23,7 +23,7 @@
             "timeframe": "2h",
             "support": 16.933,
             "resistance": 18.024,
-            "last_price": 16.838,
+            "last_price": 16.834,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -32,7 +32,7 @@
             "timeframe": "1h",
             "support": 37.18,
             "resistance": 37.721,
-            "last_price": 37.077,
+            "last_price": 37.029,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -41,7 +41,7 @@
             "timeframe": "30m",
             "support": 76.47,
             "resistance": 82.54,
-            "last_price": 76.41,
+            "last_price": 76.36,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
         },
@@ -68,7 +68,7 @@
             "timeframe": "15m",
             "support": 0.0917,
             "resistance": 0.1073,
-            "last_price": 0.0919,
+            "last_price": 0.0923,
             "armed": true,
             "created_at": "2027-01-02 11:30:00"
         },
@@ -77,7 +77,7 @@
             "timeframe": "2h",
             "support": 0.00864,
             "resistance": 0.01496,
-            "last_price": 0.00854,
+            "last_price": 0.00857,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -86,7 +86,7 @@
             "timeframe": "2h",
             "support": 0.007689,
             "resistance": 0.009046,
-            "last_price": 0.007667,
+            "last_price": 0.007706,
             "armed": true,
             "created_at": "2027-01-02 08:00:00"
         },
@@ -95,7 +95,7 @@
             "timeframe": "15m",
             "support": 63.85,
             "resistance": 64.68,
-            "last_price": 63.85,
+            "last_price": 63.89,
             "armed": true,
             "created_at": "2027-01-02 11:30:00"
         },
@@ -104,7 +104,7 @@
             "timeframe": "1h",
             "support": 77.09,
             "resistance": 77.86,
-            "last_price": 77.0,
+            "last_price": 77.01,
             "armed": true,
             "created_at": "2027-01-02 10:00:00"
         },
@@ -113,9 +113,117 @@
             "timeframe": "30m",
             "support": 2.946,
             "resistance": 3.519,
-            "last_price": 2.953,
+            "last_price": 2.943,
             "armed": true,
             "created_at": "2027-01-02 11:00:00"
+        },
+        "CCJ/USDT:USDT|15m|2027-01-02 11:45:00|BOS_DOWN": {
+            "symbol": "CCJ/USDT:USDT",
+            "timeframe": "15m",
+            "support": 65.82,
+            "resistance": 66.04,
+            "last_price": 65.73,
+            "armed": true,
+            "created_at": "2027-01-02 11:45:00"
+        },
+        "GEV/USDT:USDT|15m|2027-01-02 11:45:00|BOS_DOWN": {
+            "symbol": "GEV/USDT:USDT",
+            "timeframe": "15m",
+            "support": 780.94,
+            "resistance": 808.35,
+            "last_price": 779.28,
+            "armed": true,
+            "created_at": "2027-01-02 11:45:00"
+        },
+        "GFS/USDT:USDT|2h|2027-01-02 10:00:00|BOS_DOWN": {
+            "symbol": "GFS/USDT:USDT",
+            "timeframe": "2h",
+            "support": 37.18,
+            "resistance": 37.721,
+            "last_price": 37.029,
+            "armed": true,
+            "created_at": "2027-01-02 10:00:00"
+        },
+        "MS/USDT:USDT|15m|2027-01-02 11:45:00|BOS_DOWN": {
+            "symbol": "MS/USDT:USDT",
+            "timeframe": "15m",
+            "support": 162.61,
+            "resistance": 167.54,
+            "last_price": 162.41,
+            "armed": true,
+            "created_at": "2027-01-02 11:45:00"
+        },
+        "MS/USDT:USDT|30m|2027-01-02 11:30:00|BOS_DOWN": {
+            "symbol": "MS/USDT:USDT",
+            "timeframe": "30m",
+            "support": 162.61,
+            "resistance": 169.05,
+            "last_price": 162.41,
+            "armed": true,
+            "created_at": "2027-01-02 11:30:00"
+        },
+        "MS/USDT:USDT|1h|2027-01-02 11:00:00|BOS_DOWN": {
+            "symbol": "MS/USDT:USDT",
+            "timeframe": "1h",
+            "support": 162.61,
+            "resistance": 167.22,
+            "last_price": 162.41,
+            "armed": true,
+            "created_at": "2027-01-02 11:00:00"
+        },
+        "NET/USDT:USDT|15m|2027-01-02 12:00:00|BOS_DOWN": {
+            "symbol": "NET/USDT:USDT",
+            "timeframe": "15m",
+            "support": 401.67,
+            "resistance": 409.68,
+            "last_price": 401.64,
+            "armed": true,
+            "created_at": "2027-01-02 12:00:00"
+        },
+        "OPEN/USDT:USDT|30m|2027-01-02 11:30:00|BOS_DOWN": {
+            "symbol": "OPEN/USDT:USDT",
+            "timeframe": "30m",
+            "support": 0.0664,
+            "resistance": 0.0737,
+            "last_price": 0.0661,
+            "armed": true,
+            "created_at": "2027-01-02 11:30:00"
+        },
+        "OPEN/USDT:USDT|1h|2027-01-02 11:00:00|BOS_DOWN": {
+            "symbol": "OPEN/USDT:USDT",
+            "timeframe": "1h",
+            "support": 0.0664,
+            "resistance": 0.0768,
+            "last_price": 0.0661,
+            "armed": true,
+            "created_at": "2027-01-02 11:00:00"
+        },
+        "TMF/USDT:USDT|1h|2027-01-02 11:00:00|BOS_DOWN": {
+            "symbol": "TMF/USDT:USDT",
+            "timeframe": "1h",
+            "support": 25.093,
+            "resistance": 28.935,
+            "last_price": 25.04,
+            "armed": true,
+            "created_at": "2027-01-02 11:00:00"
+        },
+        "TSEM/USDT:USDT|15m|2027-01-02 12:00:00|BOS_DOWN": {
+            "symbol": "TSEM/USDT:USDT",
+            "timeframe": "15m",
+            "support": 123.33,
+            "resistance": 128.63,
+            "last_price": 123.19,
+            "armed": true,
+            "created_at": "2027-01-02 12:00:00"
+        },
+        "VXUS/USDT:USDT|2h|2027-01-02 10:00:00|BOS_DOWN": {
+            "symbol": "VXUS/USDT:USDT",
+            "timeframe": "2h",
+            "support": 77.09,
+            "resistance": 77.86,
+            "last_price": 77.01,
+            "armed": true,
+            "created_at": "2027-01-02 10:00:00"
         }
     }
 }
