@@ -9,8 +9,19 @@ import matplotlib.dates as mdates
 from matplotlib.patches import Rectangle
 
 
-BOT_TOKEN = os.getenv("BOT_TOKEN")
-CHAT_ID = os.getenv("CHAT_ID")
+# ==========================================
+# TELEGRAM CONFIGURATION
+# ==========================================
+
+BOT_TOKEN = (
+    os.getenv("TELEGRAM_BOT_TOKEN")
+    or os.getenv("BOT_TOKEN")
+)
+
+CHAT_ID = (
+    os.getenv("TELEGRAM_CHAT_ID")
+    or os.getenv("CHAT_ID")
+)
 
 HISTORY_FILE = "telegram_alert_history.json"
 
@@ -210,7 +221,7 @@ def send_telegram_alert(
         return False
 
     message = (
-        f"🚨 AI SMC TRADER ALERT\n\n"
+        f"🚨 BITGET AI SMC TRADER ALERT\n\n"
         f"Coin: {symbol}\n"
         f"Signal: {signal}\n"
         f"Price: {price}\n"
