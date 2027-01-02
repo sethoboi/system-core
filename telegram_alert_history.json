@@ -952,5 +952,17 @@
     ],
     "VLO/USDT:USDT|BOS UP|15m": [
         "2027-01-02 15:00:00"
+    ],
+    "UVXY/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 15:00:00"
+    ],
+    "NVD/USDT:USDT|BOS UP|15m": [
+        "2027-01-02 15:30:00"
+    ],
+    "XOM/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 15:30:00"
+    ],
+    "TZA/USDT:USDT|BOS UP|30m": [
+        "2027-01-02 15:30:00"
     ]
 }
