@@ -56,7 +56,10 @@ jobs:
 
           if ! git diff --cached --quiet; then
             git commit -m "Update Bitget scanner state and alert history"
-            git push
+
+            git pull --rebase origin main
+
+            git push origin main
           else
             echo "No scanner state changes to save."
           fi
